@@ -1,4 +1,5 @@
 import "./css/style.css";
+import { inject } from '@vercel/analytics';
 import { Loader } from "./components/loader";
 import { initLoader } from "./animations/loaderAnimation";
 import { initHeroAnimation } from "./animations/heroAnimation";
@@ -31,6 +32,9 @@ ${Projects()}
 ${Contact()}
 ${Footer()}
 `;
+
+// Initialize Vercel Analytics
+inject();
 
 initSmoothScroll();
 initNavbar();
