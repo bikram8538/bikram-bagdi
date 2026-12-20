@@ -1,4 +1,3 @@
-import { sendContact } from "./api";
 import { showToast } from "./toast";
 
 export function initContact() {
@@ -9,7 +8,11 @@ export function initContact() {
     const submitBtn = form.querySelector("#contact-submit");
     const btnText = submitBtn.querySelector(".btn-text");
 
+    const message = form.elements.message;
+    message.addEventListener("input", () => message.setCustomValidity(""));
+
     form.addEventListener("submit", handleSubmit);
+    form.hidden = false;
 
     function resetButton() {
         btnText.textContent = "Send Message";
@@ -19,10 +22,16 @@ export function initContact() {
     async function handleSubmit(e) {
         e.preventDefault();
 
+        if (!message.value.trim()) {
+            message.setCustomValidity("Please describe your project.");
+            message.reportValidity();
+            return;
+        }
+
         const formData = {
-            name: form.name.value.trim(),
-            email: form.email.value.trim(),
-            message: form.message.value.trim(),
+            name: form.elements.name.value.trim(),
+            email: form.elements.email.value.trim(),
+            message: message.value.trim(),
         };
 
         try {
@@ -30,6 +39,7 @@ export function initContact() {
             submitBtn.disabled = true;
             btnText.textContent = "Sending...";
 
+            const { sendContact } = await import("./api");
             const data = await sendContact(formData);
 
             if (data.success) {
@@ -63,7 +73,7 @@ export function initContact() {
             showToast(
                 "error",
                 "Server Error",
-                error.message || "Please try again later."
+                "Delivery could not be confirmed. Please use the direct email link."
             );
         }
     }

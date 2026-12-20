@@ -114,7 +114,10 @@ export function initNavbar() {
         if (id === activeId) return;
         activeId = id;
         for (const link of navLinks) {
-          link.classList.toggle("active", link.hash === "#" + id);
+          const current = link.hash === "#" + id;
+          link.classList.toggle("active", current);
+          if (current) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
         }
         return;
       }

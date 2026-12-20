@@ -100,13 +100,13 @@ return projects
             </details>` : ""}
             <div class="project-btns">
 
-                <a href="${project.live}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="View live demo of ${project.title}">
+                ${project.live ? `<a href="${project.live}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="View live demo of ${project.title}">
 
                     <span>Live Demo</span> ${buttonIcon("external")}
 
-                </a>
+                </a>` : `<a href="#contact" class="btn btn-primary" aria-label="Discuss a similar project to ${project.title}">Discuss a similar project ${buttonIcon("external")}</a>`}
                 ${project.github ? `
-                <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="View ${project.title} source code on GitHub">
+                <a href="${project.github}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" aria-label="GitHub source for ${project.title}">
 
                     <span>GitHub</span> ${buttonIcon("github")}
                 </a>
@@ -153,6 +153,17 @@ return `
             ${renderCards(featuredProjects)}
         </div>
 
+        <details id="more-work">
+          <summary>More projects</summary>
+          ${projects.filter(item => !featuredProjects.includes(item)).map(item => `
+            <article class="mb-8">
+              <h3>${item.title}</h3>
+              <p>${item.description}</p>
+              ${item.study ? `<p>${item.study}</p>` : ""}
+              ${item.live ? `<a class="underline" href="${item.live}">Visit ${item.title}</a>` : ""}
+              ${item.github ? `<a class="underline" href="${item.github}">${item.title} on GitHub</a>` : ""}
+            </article>`).join("")}
+        </details>
         <div class="text-center mt-12">
           <button class="btn btn-secondary" id="show-projects" aria-controls="projects-list" aria-expanded="false">Show ${projects.length - featuredProjects.length} more projects</button>
         </div>
