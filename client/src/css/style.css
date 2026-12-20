@@ -636,7 +636,7 @@ body,
 /* Portfolio navigation and interaction */
 :root { scroll-padding-top: 5rem; }
 html.light { --accent: #975503; }
-html.light .filter-btn.active, html.light #personal-projects a.bg-accent { color: white; }
+html.light .filter-btn.active { color: white; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 .skip-link { position:fixed; top:-10rem; left:1rem; z-index:10000; padding:1rem; background:var(--background); color:var(--primary); }
 .skip-link:focus { top:1rem; }
@@ -648,7 +648,7 @@ html.light .filter-btn.active, html.light #personal-projects a.bg-accent { color
 .talk-link { display:inline-flex; align-items:center; gap:.25rem; }
 .talk-link svg { color:var(--accent); }
 .mobile-talk { display:none; }
-#projects-list .project-numbering { top:-3.25rem; font-size:5rem; pointer-events:none; }
+.project-image-col .project-numbering { top:-3.25rem; font-size:5rem; pointer-events:none; }
 @media (max-width: 1023px) {
   .desk-talk { display:none; }
   #hero-social .mobile-talk { display:inline-flex; font-size:.75rem; padding: .5rem 0; letter-spacing:.03em; }
@@ -656,7 +656,7 @@ html.light .filter-btn.active, html.light #personal-projects a.bg-accent { color
 }
 @media (max-width: 767px) {
   #hero-social { letter-spacing:.07em; }
-  #projects-list .project-numbering { top:-2.15rem; font-size:3.5rem; }
+  .project-image-col .project-numbering { top:-2.15rem; font-size:3.5rem; }
 }
 #hero-social { flex-wrap:wrap; }
 #hero-social a { font-size:11px; }
@@ -692,7 +692,7 @@ details[open] summary::after { content:"−"; }
   .hero-image { aspect-ratio: 5/4; }
   .hero-image img { object-position:50% 33%; }
   .hero-intro .sec-title { font-size:9px; letter-spacing:.09em; }
-  #hero-description, #about .sec-about, .project-description, #personal-projects article p:not(.sec-title) { font-size:1rem; line-height:1.65; }
+  #hero-description, #about .sec-about, .project-description, #personal-projects .plugin-note p:not(.sec-title) { font-size:1rem; line-height:1.65; }
   #hero-description, #hero-buttons, #hero-social, .sec-heading { margin-top:1.25rem; }
   #hero-buttons { gap:.55rem; }
   #hero-buttons .btn { padding-inline:.65rem; letter-spacing:.065em; font-size:11px; }
@@ -701,7 +701,7 @@ details[open] summary::after { content:"−"; }
   #project-filters, #skill-filters { gap:.5rem; }
   .filter-btn { padding:.5rem .8rem; font-size:11px; }
   .project-stack, .project-title { margin-bottom:1rem; }
-  #projects-list article { gap:1.5rem; }
+  .project-card-wraper article { gap:1.5rem; }
   .project-description, .project-btns { margin-top:1rem; }
   #projects-list > .project-card-wraper:not(:first-child) { padding-top:2.3rem; }
   #projects-list > .project-card-wraper:not(:last-child) { padding-bottom:2.3rem; }

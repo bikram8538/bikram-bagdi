@@ -25,10 +25,10 @@ return projects
 
                     <!-- Browser -->
                     <div class="browser-frame">
-                        <img class="project-image" src="${project.image}"
+                        ${project.preview ?? `<img class="project-image" src="${project.image}"
                             srcset="${project.small} 720w, ${project.image} 1440w"
                             sizes="(max-width: 767px) 92vw, (max-width: 1280px) 54vw, 665px"
-                            loading="lazy" decoding="async" alt="${project.title} — ${project.type} preview">
+                            loading="lazy" decoding="async" alt="${project.title} — ${project.type} preview">`}
                     </div>
 
                     <!-- Number -->
@@ -43,7 +43,8 @@ return projects
 
                 </div>
             </div>
-            <div class="project-numbering">
+            ${project.controls ?? ""}
+            <div aria-hidden="true" class="project-numbering">
                 ${String(index + 1).padStart(2, "0")}
             </div>
         </div>
@@ -55,8 +56,7 @@ return projects
             </div>
             <p class="project-type">
                 <span>${project.type}</span>
-                <span></span>
-                <span>${project.date}</span>
+                ${project.date ? `<span></span><span>${project.date}</span>` : ""}
             </p>
 
             <h3 class="project-title">
@@ -156,7 +156,7 @@ return `
             </div>
         </div>
 
-        <div id="project-filters" class="flex flex-wrap justify-start gap-3 mb-12">
+        <div id="project-filters" class="flex flex-wrap justify-start gap-3 mb-20 md:mb-24">
 
             ${renderProjectFilters(projectFilters)}
 
