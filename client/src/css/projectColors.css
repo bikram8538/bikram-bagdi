@@ -1,30 +1,25 @@
-/* Only the fixed backdrop interpolates the three colours. Each frame keeps
-   its own palette even while two projects are visible together. */
-@property --wash-start { syntax:"<color>"; inherits:false; initial-value:transparent; }
-@property --wash-mid { syntax:"<color>"; inherits:false; initial-value:transparent; }
-@property --wash-end { syntax:"<color>"; inherits:false; initial-value:transparent; }
-
-#main { isolation:isolate; }
+/* Crossfade two fixed backgrounds without interpolating gradient stops on every frame. */
+#main { isolation:isolate; background:var(--background); }
 #main > section.bg-background { background-color:transparent; }
-#main::before {
-  content:"";
+.project-wash {
   position:fixed;
   inset:0;
   z-index:-1;
   pointer-events:none;
-  --wash-start:color-mix(in srgb, var(--project-tone, var(--background)) 21%, var(--background));
-  --wash-mid:color-mix(in srgb, var(--project-shade, var(--background)) 28%, var(--background));
-  --wash-end:color-mix(in srgb, var(--project-glow, var(--background)) 14%, var(--background));
-  background:linear-gradient(130deg, var(--wash-start), var(--wash-mid) 53%, var(--wash-end));
+  opacity:0;
+  --mid-weight:28%;
+  background:linear-gradient(130deg,
+    color-mix(in srgb, var(--tone) 21%, var(--background)),
+    color-mix(in srgb, var(--shade) var(--mid-weight), var(--background)) 53%,
+    color-mix(in srgb, var(--glow) 14%, var(--background)));
 }
-.light #main::before {
-  --wash-mid:color-mix(in srgb, var(--project-shade, var(--background)) 5%, var(--background));
-}
+.light .project-wash { --mid-weight:5%; }
+.project-wash.is-current { opacity:1; }
 @media (prefers-reduced-motion:no-preference) {
-  #main::before {
-    transition:--wash-start 720ms ease, --wash-mid 720ms ease, --wash-end 720ms ease;
-  }
+  .project-wash { transition:opacity 720ms ease; }
 }
+#show-projects { overflow-anchor:none; }
+#projects-list .project-title:focus { outline:none; }
 
 html.project-in-view {
   --accent:color-mix(in srgb, var(--project-tone) 52%, white);

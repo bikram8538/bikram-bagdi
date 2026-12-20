@@ -5,19 +5,32 @@ const offsets = {
   zoom: { scale: 0.96 }, rotate: { rotation: 3, scale: 0.96 },
 };
 
-// Leave content visible until it actually enters the viewport. Unlike cached
-// document offsets, intersections adjust when filters or details change height.
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const running = new Map();
+
+function reveal(target) {
+  const image = target.matches(".project-image-col");
+  const copy = target.matches(".project-content");
+  const parts = copy ? target.querySelectorAll(":scope > :not(.hidden)") : target;
+  const tween = gsap.from(parts, {
+    ...(image ? { y: 28, scale: 0.975 } : copy ? { y: 16 } : offsets[target.dataset.reveal] || {}),
+    opacity: image ? 0.72 : 0.4,
+    duration: image ? 0.78 : 0.55,
+    stagger: copy ? 0.045 : 0,
+    ease: "power3.out",
+    clearProps: "opacity,transform",
+    onComplete: () => running.delete(target),
+  });
+  running.set(target, tween);
+}
+
+// Observe actual intersections so filters and expanded details cannot leave stale triggers.
 const observer = typeof IntersectionObserver === "undefined" ? null :
   new IntersectionObserver(entries => {
     for (const { target, isIntersecting } of entries) {
       if (!isIntersecting || !target.isConnected) continue;
       observer.unobserve(target);
-      if (reduced.matches || target.matches(":focus-within")) continue;
-      gsap.from(target, {
-        ...(offsets[target.dataset.reveal] || offsets.up),
-        opacity: 0.4, duration: 0.55, ease: "power3.out", clearProps: "opacity,transform",
-      });
+      if (!reduced.matches && !target.matches(":focus-within")) reveal(target);
     }
   });
 
@@ -29,6 +42,12 @@ export function initScrollAnimations(root = document) {
 export function stopReveals(root) {
   root.querySelectorAll("[data-reveal]").forEach(el => {
     observer?.unobserve(el);
-    gsap.killTweensOf(el);
+    running.get(el)?.revert();
+    running.delete(el);
   });
 }
+
+reduced.addEventListener("change", () => {
+  if (reduced.matches) stopReveals(document);
+  else initScrollAnimations();
+});

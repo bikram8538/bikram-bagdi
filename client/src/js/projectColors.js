@@ -3,6 +3,15 @@ import "../css/projectColors.css";
 export function initProjectColors() {
   const root = document.documentElement;
   const list = document.querySelector("#projects-list");
+  const main = document.querySelector("#main");
+  const layers = [0, 1].map(() => {
+    const layer = document.createElement("div");
+    layer.className = "project-wash";
+    layer.setAttribute("aria-hidden", "true");
+    main.prepend(layer);
+    return layer;
+  });
+  let current = 0;
   let cards, active, frame;
 
   function update() {
@@ -22,10 +31,17 @@ export function initProjectColors() {
     }
     if (closest === active) return;
     active = closest;
-    for (const name of ["tone", "shade", "glow"]) {
-      const key = "--project-" + name;
-      if (active) root.style.setProperty(key, active.style.getPropertyValue("--" + name));
-      else root.style.removeProperty(key);
+    layers[current].classList.remove("is-current");
+    if (active) {
+      current = 1 - current;
+      const layer = layers[current];
+      for (const name of ["tone", "shade", "glow"]) {
+        layer.style.setProperty("--" + name, active.style.getPropertyValue("--" + name));
+      }
+      layer.classList.add("is-current");
+      root.style.setProperty("--project-tone", active.style.getPropertyValue("--tone"));
+    } else {
+      root.style.removeProperty("--project-tone");
     }
     root.classList.toggle("project-in-view", !!active);
   }

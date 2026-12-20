@@ -98,10 +98,11 @@ export function initNavbar() {
   const sections = document.querySelectorAll("section[id]");
   const navLinks = document.querySelectorAll(".navlink");
 
+  let activeId;
   function setActiveLink() {
     const scrollPosition = window.scrollY + window.innerHeight * 0.3;
 
-    sections.forEach((section) => {
+    for (const section of sections) {
       const top = section.offsetTop;
       const height = section.offsetHeight;
       const id = section.id === "personal-projects" ? "projects" : section.id;
@@ -110,15 +111,14 @@ export function initNavbar() {
         scrollPosition >= top &&
         scrollPosition < top + height
       ) {
-        navLinks.forEach((link) => {
-          link.classList.remove("active");
-
-          if (link.getAttribute("href") === `#${id}`) {
-            link.classList.add("active");
-          }
-        });
+        if (id === activeId) return;
+        activeId = id;
+        for (const link of navLinks) {
+          link.classList.toggle("active", link.hash === "#" + id);
+        }
+        return;
       }
-    });
+    }
   }
 
   // Scroll

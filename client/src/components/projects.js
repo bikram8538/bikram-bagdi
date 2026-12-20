@@ -8,7 +8,7 @@ return [{ label: "Selected", value: "featured" }, ...filters].map((filter, index
 .join("");
 }
 
-export function renderCards(projects) {
+export function renderCards(projects, offset = 0) {
 return projects
 .map(
 (project, index) => `
@@ -17,7 +17,7 @@ return projects
     <article class="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8 md:items-center">
 
         <!-- Left -->
-        <div class="project-image-col md:col-span-7 ${index % 2 !== 0 ? " md:order-2" : "" }" data-reveal="down">
+        <div class="project-image-col md:col-span-7 ${(offset + index) % 2 !== 0 ? " md:order-2" : "" }" data-reveal="down">
             <div class="preview-wrapper group">
                 <div class="preview-wrapper-ratio">
 
@@ -46,14 +46,14 @@ return projects
             </div>
             ${project.controls ?? ""}
             <div aria-hidden="true" class="project-numbering">
-                ${String(index + 1).padStart(2, "0")}
+                ${String(offset + index + 1).padStart(2, "0")}
             </div>
         </div>
 
         <!-- Right -->
-        <div class="project-content md:col-span-5 ${index % 2 !== 0 ? " md:order-1" : "" }" data-reveal="up">
+        <div class="project-content md:col-span-5 ${(offset + index) % 2 !== 0 ? " md:order-1" : "" }" data-reveal="up">
             <div class="project-numbering hidden">
-                ${String(index + 1).padStart(2, "0")}
+                ${String(offset + index + 1).padStart(2, "0")}
             </div>
             <p class="project-type">
                 <span>${project.type}</span>
@@ -169,7 +169,7 @@ return `
         </div>
 
         <div class="text-center mt-12">
-          <button class="btn btn-secondary" id="show-projects" aria-controls="projects-list" aria-expanded="false">View all ${projects.length} projects</button>
+          <button class="btn btn-secondary" id="show-projects" aria-controls="projects-list" aria-expanded="false">Show ${projects.length - featuredProjects.length} more projects</button>
         </div>
     </div>
 </section>
