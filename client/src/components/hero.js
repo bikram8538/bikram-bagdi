@@ -23,8 +23,7 @@ return `
         </div>
         <div class="sec-heading mt-8 max-w-[60ch]">
           <h1 id="hero-title">
-            Frontend & WordPress Developer Building
-            <i class="text-accent">Fast, Modern</i> Websites.
+            Bikram Bagdi — <i class="text-accent">Frontend & WordPress</i> Developer.
           </h1>
         </div>
         <div id="hero-description" class="sec-about max-w-xl mt-8">
@@ -65,7 +64,7 @@ return `
           <span class="h-px w-5 bg-primary/60" aria-hidden="true"></span>
           <a href="https://github.com/bikram8538" target="_blank" rel="noreferrer noopener"
             class="hero-social">GitHub</a>
-          <a href="https://www.linkedin.com/in/bikram8538" target="_blank" rel="noreferrer noopener"
+          <a href="https://www.linkedin.com/in/bikram8538/" target="_blank" rel="noreferrer noopener"
             class="hero-social">LinkedIn</a>
           <a href="mailto:bikram8538@gmail.com" class="hero-social">Email</a>
           <a href="https://figma.com/bikrammac8538" target="_blank" rel="noreferrer noopener"

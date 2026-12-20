@@ -122,7 +122,7 @@ export const projects = [
         date: "Jul 2026",
         role: "WordPress Development",
         description:
-  "A responsive job portal frontend built with Bootstrap and jQuery, featuring job category browsing, company listings, job postings, search-focused layouts, and scroll animations.",
+  "A business website developed with WordPress and Elementor Pro, using PHP and MySQL.",
         tech: [
             "Elementor Pro",
             "PHP",
@@ -186,7 +186,7 @@ export const projects = [
         date: "Jul 2026",
         role: "WordPress Development",
         description:
-  "A responsive construction and renovation website developed with WordPress and Elementor, featuring service pages, project showcases, custom layouts, and mobile-friendly design.",
+  "A business website developed with WordPress and Elementor, using PHP, CSS3, and MySQL.",
         tech: [
             "WordPress",
             "PHP",
@@ -217,7 +217,7 @@ export const projects = [
   "GitHub"
 ],
         live: "https://bikram-bagdi.vercel.app/",
-        github: "https://github.com/bikram8538", // Add your repo link if public
+        github: "https://github.com/bikram8538/bikram-bagdi",
     },
 
 ];
