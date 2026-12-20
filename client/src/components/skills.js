@@ -28,7 +28,7 @@ export function Skills() {
       </div>
       <div id="skill-list">
         ${skillGroups.map((group, index) => `
-          <details name="portfolio-skills" class="skill-row rounded-xl" data-filter="${categories[index]}" data-group="${group.id}" ${index === 0 ? "open" : ""}>
+          <details name="portfolio-skills" class="skill-row" data-filter="${categories[index]}" data-group="${group.id}" ${index === 0 ? "open" : ""}>
             <summary>
               <span class="skill-icon rounded-full" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[group.id]}"/></svg>
