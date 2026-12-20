@@ -190,9 +190,7 @@ body,
     @apply text-primary;
   }
 
-  .hero-actions .btn{
-    @apply px-3.5 py-2.5 text-[10px] md:text-[12px] uppercase;
-  }
+
 
 
   /* Hero */
@@ -323,11 +321,18 @@ body,
   }
 
   .project-btns {
-    @apply mt-8 flex flex-wrap items-center gap-x-6 gap-y-3;
+    @apply mt-8 flex flex-wrap items-center gap-3;
   }
 
   .btn {
-    @apply inline-flex tracking-[0.18em] font-secondary uppercase font-light cursor-pointer text-[11px] bg-primary/15 px-5 py-2 border rounded-xl items-center justify-between gap-2;
+    @apply inline-flex items-center justify-center font-secondary uppercase font-medium cursor-pointer bg-primary/15 border rounded-xl;
+    min-height:44px;
+    padding:8px 18px;
+    gap:8px;
+    font-size:11px;
+    letter-spacing:.14em;
+    line-height:1.25;
+    white-space:nowrap;
   }
 
   .btn-primary {
@@ -356,13 +361,11 @@ body,
     @apply bg-primary border-primary text-background;
   }
 
-  .btn-primary:hover span:nth-child(2) {
-    @apply scale-105;
-  }
-
-  .btn-secondary:hover span:nth-child(2) {
-    @apply scale-105;
-  }
+  .action-icon { flex:none; width:16px; height:16px; }
+  .btn-submit { @apply bg-primary text-background border-transparent transition-colors duration-300; }
+  .btn-submit:hover { @apply bg-accent text-background; }
+  .btn-submit:disabled { cursor:wait; opacity:.65; }
+  .btn:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
 
   .project-type {
     @apply flex items-center gap-3;
@@ -642,8 +645,8 @@ html.light .filter-btn.active { color: white; }
 .skip-link:focus { top:1rem; }
 #loader { pointer-events:none; animation:release 0s 1.6s forwards; }
 @keyframes release { to { visibility:hidden; } }
-#hero-buttons .btn, .project-btns a, #show-projects { min-height:44px; }
-#hero-buttons .btn-primary { background:#ffb73b; color:#19130c; font-weight:600; }
+
+#hero-buttons .btn-primary { background:#ffb73b; color:#19130c; }
 .talk-link { color:var(--primary); padding:.65rem .5rem; font-size:.98rem; text-decoration:underline; text-underline-offset:.32em; text-decoration-color:var(--accent); }
 .talk-link { display:inline-flex; align-items:center; gap:.25rem; }
 .talk-link svg { color:var(--accent); }
@@ -687,8 +690,6 @@ summary::-webkit-details-marker { display:none; }
   .hero-intro .sec-title { font-size:9px; letter-spacing:.09em; }
   #hero-description, #about .sec-about, .project-description, #personal-projects .plugin-note p:not(.sec-title) { font-size:1rem; line-height:1.65; }
   #hero-description, #hero-buttons, #hero-social, .sec-heading { margin-top:1.25rem; }
-  #hero-buttons { gap:.55rem; }
-  #hero-buttons .btn { padding-inline:.65rem; letter-spacing:.065em; font-size:11px; }
   #hero-social { gap:.9rem; }
   #hero-social>span { display:none; }
   #project-filters, #skill-filters { gap:.5rem; }
@@ -699,14 +700,13 @@ summary::-webkit-details-marker { display:none; }
   #projects-list > .project-card-wraper:not(:first-child) { padding-top:2.3rem; }
   #projects-list > .project-card-wraper:not(:last-child) { padding-bottom:2.3rem; }
   .plugin-note { grid-template-columns:1fr; gap:1rem; }
-  .project-btns { gap:10px; }
-  .project-btns a.btn {
-    position:relative; min-height:38px; padding:6px 12px;
-    gap:6px; letter-spacing:.12em;
+  #hero-buttons, .project-btns { gap:10px; }
+  .btn:not(.ig-switch .btn) {
+    position:relative; min-height:38px; padding:6px 11px;
+    gap:6px; letter-spacing:.07em;
   }
-  /* Keep a 44px tap target around the compact button. */
-  .project-btns a.btn::after { content:""; position:absolute; inset:-3px 0; }
-  .project-btns a.btn svg { width:14px; height:14px; }
+  .btn:not(.ig-switch .btn)::after { content:""; position:absolute; inset:-3px 0; }
+  .action-icon { width:14px; height:14px; }
   #contact .grid-cols-12 { column-gap:0; }
   .contact-card {
     --portrait-size:clamp(140px, 40vw, 168px);

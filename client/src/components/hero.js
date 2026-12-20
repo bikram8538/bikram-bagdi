@@ -1,3 +1,4 @@
+import { buttonIcon } from "./buttonIcon";
 import heroImage from "../assets/optimized/bikram-smile-1440.webp";
 import heroImageSmall from "../assets/optimized/bikram-smile-720.webp";
 import resumeFile from "../assets/files/Bikram-Bagdi-Resume.pdf";
@@ -33,31 +34,17 @@ return `
         </div>
         <div id="hero-buttons" class="hero-actions">
           <a href="#projects" class="btn btn-primary flex-row-reverse">
-            <span>View my work</span>
-            <span>
-              <svg class="w-4 md:w-5 h-4 md:h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                height="24" fill="none" viewBox="0 0 24 24">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M11 6.5h2M11 18h2m-7-5v-2m12 2v-2M5 8h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1Zm0 12h2a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1Zm12 0h2a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1Zm0-12h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1Z" />
-              </svg>
-            </span>
+            <span>View my work</span> ${buttonIcon("work")}
           </a>
           <a href="${resumeFile}" download="Bikram-Bagdi-Resume.pdf" class="btn btn-secondary flex-row-reverse">
-            <span>Download Resume</span>
-            <span>
-              <svg class="w-4 md:w-5 h-4 md:h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                height="24" fill="none" viewBox="0 0 24 24">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M12 13V4M7 14H5a1 1 0 0 0-1 1v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4a1 1 0 0 0-1-1h-2m-1-5-4 5-4-5m9 8h.01" />
-              </svg>
-            </span>
+            <span>Download Resume</span> ${buttonIcon("download")}
           </a>
-          <a href="#contact" class="talk-link desk-talk">Let's talk <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a href="#contact" class="talk-link desk-talk">Let's talk ${buttonIcon("external")}</a>
         </div>
 
         <div id="hero-social"
           class="mt-6 flex items-center gap-5 font-secondary text-[10px] uppercase tracking-[0.2em] text-primary/80">
-          <a class="talk-link mobile-talk" href="#contact">Let’s talk <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a class="talk-link mobile-talk" href="#contact">Let’s talk ${buttonIcon("external")}</a>
           <span>Elsewhere</span>
           <span class="h-px w-5 bg-primary/60" aria-hidden="true"></span>
           <a href="https://github.com/bikram8538" target="_blank" rel="noreferrer noopener"

@@ -1,3 +1,4 @@
+import { buttonIcon } from "./buttonIcon";
 import { sliderArrow } from "./sliderArrow";
 import { renderCards } from "./projects";
 import english from "../assets/images/prompt-relay-en.jpg";
@@ -55,7 +56,7 @@ export function PersonalProjects() {
       <div class="plugin-note">
         <div><p class="sec-title text-[11px] mb-3">WordPress plugin</p><h3>Orki Gallery</h3></div>
         <p class="text-secondary leading-relaxed">Arrange images and videos from the WordPress Media Library, preview six layouts and embed the gallery with a shortcode, Gutenberg block or Elementor widget.</p>
-        <a class="btn btn-secondary" href="https://github.com/bikram8538/Orki-Gallery" target="_blank" rel="noopener noreferrer" aria-label="View Orki Gallery source on GitHub">View code <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <a class="btn btn-secondary" href="https://github.com/bikram8538/Orki-Gallery" target="_blank" rel="noopener noreferrer" aria-label="View Orki Gallery source on GitHub">View code ${buttonIcon("external")}</a>
       </div>
     </article>
   </section>`;
