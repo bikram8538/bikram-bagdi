@@ -1,6 +1,6 @@
-import heroImage from "../assets/images/bikram-smile.jpeg";
+import heroImage from "../assets/optimized/bikram-smile-1440.webp";
+import heroImageSmall from "../assets/optimized/bikram-smile-720.webp";
 import resumeFile from "../assets/files/Bikram-Bagdi-Resume.pdf";
-// import heroImage from "../assets/images/bikram-bagdi-frontend-wordpress-developer.jpg";
 
 export function Hero() {
 return `
@@ -18,7 +18,7 @@ return `
             </svg>
           </span>
           <p class="sec-title text-[10px]">
-            FRONTEND & WORDPRESS DEVELOPER
+            UI IMPLEMENTATION · WORDPRESS · WOOCOMMERCE
           </p>
         </div>
         <div class="sec-heading mt-8 max-w-[60ch]">
@@ -28,15 +28,21 @@ return `
         </div>
         <div id="hero-description" class="sec-about max-w-xl mt-8">
           <p>
-            I'm <span class="text-primary">Bikram Bagdi.</span>
-            A Frontend and WordPress Developer specializing in HTML, CSS,
-            JavaScript, Tailwind CSS, WordPress, and Elementor Pro.
-            I build responsive, SEO-friendly websites with clean code
-            and strong performance.
+            I turn Figma designs into responsive websites. I also build WordPress sites and WooCommerce stores that teams can update themselves.
           </p>
         </div>
         <div id="hero-buttons" class="hero-actions">
-          <a href="${resumeFile}" download="Bikram-Bagdi-Resume.pdf" class="btn btn-primary flex-row-reverse">
+          <a href="#projects" class="btn btn-primary flex-row-reverse">
+            <span>View my work</span>
+            <span>
+              <svg class="w-4 md:w-5 h-4 md:h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
+                height="24" fill="none" viewBox="0 0 24 24">
+                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M11 6.5h2M11 18h2m-7-5v-2m12 2v-2M5 8h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1Zm0 12h2a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1Zm12 0h2a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1Zm0-12h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1Z" />
+              </svg>
+            </span>
+          </a>
+          <a href="${resumeFile}" download="Bikram-Bagdi-Resume.pdf" class="btn btn-secondary flex-row-reverse">
             <span>Download Resume</span>
             <span>
               <svg class="w-4 md:w-5 h-4 md:h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
@@ -46,20 +52,12 @@ return `
               </svg>
             </span>
           </a>
-          <a href="#projects" class="btn btn-secondary flex-row-reverse">
-            <span>View Projects</span>
-            <span>
-              <svg class="w-4 md:w-5 h-4 md:h-5" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24"
-                height="24" fill="none" viewBox="0 0 24 24">
-                <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                  d="M11 6.5h2M11 18h2m-7-5v-2m12 2v-2M5 8h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1Zm0 12h2a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1Zm12 0h2a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1Zm0-12h2a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v2a1 1 0 0 0 1 1Z" />
-              </svg>
-            </span>
-          </a>
+          <a href="#contact" class="talk-link desk-talk">Let's talk <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
         </div>
 
         <div id="hero-social"
           class="mt-6 flex items-center gap-5 font-secondary text-[10px] uppercase tracking-[0.2em] text-primary/80">
+          <a class="talk-link mobile-talk" href="#contact">Let’s talk <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
           <span>Elsewhere</span>
           <span class="h-px w-5 bg-primary/60" aria-hidden="true"></span>
           <a href="https://github.com/bikram8538" target="_blank" rel="noreferrer noopener"
@@ -97,8 +95,8 @@ return `
       </div>
       <div id="hero-image" class="hero-media">
         <div class="hero-image group">
-          <img src="${heroImage}" alt="Bikram Bagdi, Frontend and WordPress developer, smiling in a pink shirt"
-            width="800" height="1000" loading="eager" fetchpriority="high"
+          <img src="${heroImage}" srcset="${heroImageSmall} 720w, ${heroImage} 1440w" sizes="(max-width: 767px) 94vw, 490px" alt="Bikram Bagdi, Frontend and WordPress developer, smiling in a pink shirt"
+            width="1440" height="1920" loading="eager" fetchpriority="high"
             class="ease-[cubic-bezier(0.22, 1, 0.36, 1)]">
         </div>
         <div class="hero-meta">

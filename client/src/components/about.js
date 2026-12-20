@@ -1,4 +1,5 @@
-import aboutImage from "../assets/images/bikram-in-metro.webp";
+import aboutImage from "../assets/optimized/bikram-in-metro-1440.webp";
+import aboutImageSmall from "../assets/optimized/bikram-in-metro-720.webp";
 export function About() {
   return `
 <section id="about" class="py-16 sm:py-20 lg:py-24 bg-background text-primary flex items-center justify-between">
@@ -12,24 +13,15 @@ export function About() {
         </div>
         <div class="sec-heading mt-8 max-w-xs md:max-w-md">
           <h2 data-reveal="up">
-  Frontend & WordPress Developer Who Cares About the
-  <i class="text-accent">Details.</i>
+  I care about the
+  <i class="text-accent">details.</i>
 </h2>
         </div>
         <div class="sec-about max-w-[60ch] mt-8">
-          <p data-reveal>I'm Bikram Bagdi, a Frontend and WordPress Developer focused on building responsive websites using HTML,
-            CSS, JavaScript, Tailwind CSS, WordPress, and Elementor Pro.</p>
-          <p data-reveal="up" class="mt-4">I enjoy translating designs into clean, maintainable code while paying attention to
-            <strong> performance,
-              accessibility, responsive layouts, and SEO.</strong> My goal is to create websites that look polished and
-            work
-            smoothly across every device.
-          </p>
-          <p data-reveal="up" class="mt-4">I go by Bikram, BB and BBagdi. You can find my professional work as @bikram8538 on GitHub, LinkedIn and Facebook.</p>
+          <p data-reveal>My favorite part of a build is figuring out what happens between the desktop mockup and the phone screen. Where should the menu go? Which numbers in a dashboard need to stay together?</p>
+          <p data-reveal="up" class="mt-4">I bring the same attention to the editing experience in WordPress. A site should be easy to update long after it goes live.</p>
           <div class="border-l border-accent max-w-[43ch] sm:max-w-[54ch] mt-6 text-left rounded-2xl">
-            <p data-reveal="up" class="pl-5 py-2"><em>Outside of coding</em>, I'm probably nudging a margin by 2px because something still
-              feels "slightly off." Thankfully, users usually notice the final result — not the extra ten minutes it
-              took.
+            <p data-reveal="up" class="pl-5 py-2">Sometimes the last ten minutes of a build go into moving a margin by <strong>2px</strong>. I can usually tell when it’s off.
               <span class="inline-block text-accent">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-4">
                   <path
@@ -67,7 +59,7 @@ export function About() {
       </div>
       <div class="basis-full md:basis-[40%] lg:basis-[40%]">
         <div data-reveal="zoom" class="group relative aspect-4/3 sm:aspect-4/5 overflow-hidden rounded-xl">
-          <img src="${aboutImage}" alt="Bikram Bagdi, Frontend and WordPress Developer"
+          <img src="${aboutImage}" srcset="${aboutImageSmall} 720w, ${aboutImage} 1440w" sizes="(max-width: 767px) 94vw, 490px" loading="lazy" decoding="async" alt="Bikram Bagdi, Frontend and WordPress Developer"
             class="h-full w-full object-cover transition-transform ease-out duration-300 group-hover:scale-110">
         </div>
         <div
@@ -79,7 +71,6 @@ export function About() {
     </div>
 
 
-  </div>
   </div>
 </section>
 `;

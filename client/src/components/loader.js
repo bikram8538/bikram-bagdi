@@ -1,15 +1,15 @@
 export function Loader() {
   return `
-    <div id="loader" class="fixed inset-0 z-9999 bg-background flex items-center justify-center">
+    <div id="loader" aria-hidden="true" class="fixed inset-0 z-9999 bg-background flex items-center justify-center">
 
       <div class="text-center">
 
-        <h1
+        <p
           id="loader-title"
-          class="font-heading text-5xl md:text-7xl tracking-wide"
+          class="font-primary text-5xl md:text-7xl tracking-wide"
         >
           Bikram Bagdi
-        </h1>
+        </p>
 
         <p
           id="loader-subtitle"

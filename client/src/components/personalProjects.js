@@ -21,7 +21,7 @@ export function PersonalProjects() {
   <section id="personal-projects" aria-labelledby="personal-title" class="py-16 lg:py-24 bg-background text-primary scroll-mt-16">
     <div class="max-w-7xl mx-auto px-5">
       <p class="flex items-center gap-3 sec-title text-[10px]">
-        <span class="h-px w-10 bg-accent"></span>04<span class="size-0.5 bg-secondary"></span>Independent work
+        <span class="h-px w-10 bg-accent"></span>03<span class="size-0.5 bg-secondary"></span>Independent work
       </p>
       <h2 id="personal-title" class="mt-7 mb-10 lg:mb-14">Personal <i class="text-accent">Projects</i></h2>
       <article class="grid items-center gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-16">
@@ -50,6 +50,13 @@ export function PersonalProjects() {
         </div>
       </article>
     </div>
+    <article class="max-w-7xl mx-auto px-5 mt-14">
+      <div class="plugin-note">
+        <div><p class="sec-title text-[11px] mb-3">WordPress plugin</p><h3>Orki Gallery</h3></div>
+        <p class="text-secondary leading-relaxed">Arrange images and videos from the WordPress Media Library, preview six layouts and embed the gallery with a shortcode, Gutenberg block or Elementor widget.</p>
+        <a class="btn btn-secondary" href="https://github.com/bikram8538/Orki-Gallery" target="_blank" rel="noopener noreferrer" aria-label="View Orki Gallery source on GitHub">View code <svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </div>
+    </article>
   </section>`;
 }
 

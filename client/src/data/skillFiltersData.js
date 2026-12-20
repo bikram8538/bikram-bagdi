@@ -1,9 +1,8 @@
-// Skill Filter Button Data
 export const skillFilters = [
   { label: "All", value: "all" },
-  { label: "Languages", value: "language" },
-  { label: "Frameworks", value: "framework" },
-  { label: "CMS", value: "cms" },
-  { label: "IDE", value: "ide" },
+  { label: "Frontend", value: "frontend" },
+  { label: "WordPress", value: "cms" },
+  { label: "Tools & design", value: "tools" },
+  { label: "Backend", value: "backend" },
   { label: "Learning", value: "learning" },
 ];

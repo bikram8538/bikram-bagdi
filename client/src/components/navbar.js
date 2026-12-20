@@ -12,16 +12,16 @@ return `
         </div>
         <nav class="hidden sm:block basis-[60%]">
           <ul class="flex justify-center gap-8 lg:gap-12 items-baseline">
-            <li><a href="#home" class="navlink">Home<span class="active-dot"></span></a></li>
+            <li><a href="#hero" class="navlink">Home<span class="active-dot"></span></a></li>
             <li><a href="#about" class="navlink">About<span class="active-dot"></span></a></li>
-            <li><a href="#skills" class="navlink">Skills<span class="active-dot"></span></a></li>
             <li><a href="#projects" class="navlink">Projects<span class="active-dot"></span></a></li>
+            <li><a href="#skills" class="navlink">Skills<span class="active-dot"></span></a></li>
             <li><a href="#contact" class="navlink">Contact<span class="active-dot"></span></a></li>
           </ul>
         </nav>
 
         <div class="sm:basis-[20%] flex items-center justify-end gap-2 sm:gap-4">
-          <button id="theme-toggle"
+          <button id="theme-toggle" aria-label="Light theme" aria-pressed="false"
             class="flex h-10 w-10 items-center justify-center transition-all hover:text-[#ffc36c] text-accent cursor-pointer">
 
             <!-- Moon Icon -->
@@ -40,7 +40,7 @@ return `
 
           </button>
 
-          <button id="menu-btn" class="cursor-pointer sm:hidden z-50">
+          <button id="menu-btn" aria-controls="offcanvas" aria-expanded="false" aria-label="Navigation menu" class="cursor-pointer sm:hidden z-50">
             <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6"
               stroke="#fbb45e" class="size-6">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -59,15 +59,15 @@ return `
   <!-- Overlay -->
   <div id="overlay"
     class="fixed inset-0 bg-black/50 backdrop-blur-sm opacity-0 invisible transition-all duration-300 z-30"></div>
-  <aside id="offcanvas"
-    class="fixed top-0 right-0 h-screen w-80 bg-background translate-x-full transition-transform duration-500 z-40">
+  <aside inert id="offcanvas"
+    class="fixed top-0 right-0 h-screen w-80 max-w-full bg-background translate-x-full transition-transform duration-500 z-40">
 
     <nav class="mt-24 px-8">
       <ul class="flex flex-col gap-5 items-center">
-        <li><a href="#home" class="navlink">Home</a></li>
+        <li><a href="#hero" class="navlink">Home</a></li>
         <li><a href="#about" class="navlink">About</a></li>
-        <li><a href="#skills" class="navlink">Skills</a></li>
         <li><a href="#projects" class="navlink">Projects</a></li>
+        <li><a href="#skills" class="navlink">Skills</a></li>
         <li><a href="#contact" class="navlink">Contact</a></li>
       </ul>
     </nav>

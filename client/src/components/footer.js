@@ -45,9 +45,9 @@ return `
 
                     <li><a href="#hero" aria-label="Back to top" class="footer-link">Home</a></li>
                     <li><a href="#about" class="footer-link">About</a></li>
-                    <li><a href="#skills" class="footer-link">Skills</a></li>
                     <li><a href="#projects" class="footer-link">Projects</a></li>
                     <li><a href="#personal-projects" class="footer-link">Personal Projects</a></li>
+                    <li><a href="#skills" class="footer-link">Skills</a></li>
                     <li><a href="#contact" class="footer-link">Contact</a></li>
 
                 </ul>

@@ -9,6 +9,8 @@ export function initNavbar() {
   const overlay = document.getElementById("overlay");
 
   function openMenu() {
+    offcanvas.inert = false;
+    menuBtn.setAttribute("aria-expanded", "true");
     offcanvas.classList.remove("translate-x-full");
     offcanvas.classList.add("translate-x-0");
 
@@ -22,6 +24,8 @@ export function initNavbar() {
   }
 
   function closeMenu() {
+    offcanvas.inert = true;
+    menuBtn.setAttribute("aria-expanded", "false");
     offcanvas.classList.remove("translate-x-0");
     offcanvas.classList.add("translate-x-full");
 
@@ -42,6 +46,16 @@ export function initNavbar() {
     }
   });
 
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && !offcanvas.inert) {
+      closeMenu();
+      menuBtn.focus();
+    }
+  });
+  matchMedia("(min-width: 640px)").addEventListener("change", closeMenu);
+  offcanvas.addEventListener("focusout", event => {
+    if (event.relatedTarget && !offcanvas.contains(event.relatedTarget) && event.relatedTarget !== menuBtn) closeMenu();
+  });
   overlay?.addEventListener("click", closeMenu);
 
   // Close menu when mobile link is clicked
@@ -56,8 +70,10 @@ export function initNavbar() {
   const moon = document.getElementById("moon-icon");
   const sun = document.getElementById("sun-icon");
 
-  const isLight = localStorage.getItem("theme") === "light";
+  let isLight = false;
+  try { isLight = localStorage.getItem("theme") === "light"; } catch { /* Use default theme. */ }
 
+  toggle.setAttribute("aria-pressed", String(isLight));
   if (isLight) {
     document.documentElement.classList.add("light");
     moon?.classList.add("hidden");
@@ -69,7 +85,8 @@ export function initNavbar() {
 
     const light = document.documentElement.classList.contains("light");
 
-    localStorage.setItem("theme", light ? "light" : "dark");
+    toggle.setAttribute("aria-pressed", String(light));
+    try { localStorage.setItem("theme", light ? "light" : "dark"); } catch { /* Session only. */ }
 
     moon?.classList.toggle("hidden");
     sun?.classList.toggle("hidden");

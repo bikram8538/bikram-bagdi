@@ -1,64 +1,34 @@
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
-
-const animations = {
-  up: {
-    y: 70,
-    opacity: 0,
-  },
-  down: {
-    y: -70,
-    opacity: 0,
-  },
-
-  left: {
-    x: -80,
-    opacity: 0,
-  },
-
-  right: {
-    x: 80,
-    opacity: 0,
-  },
-
-  zoom: {
-    scale: 0.9,
-    opacity: 0,
-  },
-
-  rotate: {
-    rotation: 4,
-    scale: 0.9,
-    opacity: 0,
-  },
+const offsets = {
+  up: { y: 32 }, down: { y: -24 }, left: { x: -32 }, right: { x: 32 },
+  zoom: { scale: 0.96 }, rotate: { rotation: 3, scale: 0.96 },
 };
 
-export function initScrollAnimations(root = document) {
-
-  const elements = root.querySelectorAll("[data-reveal]");
-
-  elements.forEach((element) => {
-
-    const type = element.dataset.reveal || "up";
-
-    gsap.from(element, {
-      ...animations[type],
-
-      duration: 0.9,
-
-      ease: "power3.out",
-
-      scrollTrigger: {
-        trigger: element,
-        start: "top 85%",
-        end: "top 30%",
-
-        toggleActions: "play none none reverse",
-      },
-    });
-
+// Leave content visible until it actually enters the viewport. Unlike cached
+// document offsets, intersections adjust when filters or details change height.
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const observer = typeof IntersectionObserver === "undefined" ? null :
+  new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting || !target.isConnected) continue;
+      observer.unobserve(target);
+      if (reduced.matches || target.matches(":focus-within")) continue;
+      gsap.from(target, {
+        ...(offsets[target.dataset.reveal] || offsets.up),
+        opacity: 0.4, duration: 0.55, ease: "power3.out", clearProps: "opacity,transform",
+      });
+    }
   });
 
+export function initScrollAnimations(root = document) {
+  if (!observer || reduced.matches) return;
+  root.querySelectorAll("[data-reveal]").forEach(el => observer.observe(el));
+}
+
+export function stopReveals(root) {
+  root.querySelectorAll("[data-reveal]").forEach(el => {
+    observer?.unobserve(el);
+    gsap.killTweensOf(el);
+  });
 }

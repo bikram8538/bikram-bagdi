@@ -1,36 +1,35 @@
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { initScrollAnimations } from "../animations/scrollAnimations";
-import { projects } from "../data/projectsData";
+import { projects, featuredProjects } from "../data/projectsData";
 import { renderCards } from "../components/projects";
+import { initScrollAnimations, stopReveals } from "../animations/scrollAnimations";
 
 export function initProjectFilter() {
-    const buttons = document.querySelectorAll("#project-filters .filter-btn");
-    const container = document.querySelector("#projects-list");
+  const buttons = document.querySelectorAll("#project-filters button");
+  const list = document.querySelector("#projects-list");
+  const expand = document.querySelector("#show-projects");
+  const count = document.querySelector("#project-count");
 
-    buttons.forEach(button => {
-        button.addEventListener("click", () => {
+  function select(filter) {
+    const items = filter === "featured" ? featuredProjects
+      : filter === "all" ? projects
+      : projects.filter(project => project.category.includes(filter));
 
-            // Active button
-            buttons.forEach(btn => btn.classList.remove("active"));
-            button.classList.add("active");
+    for (const button of buttons) {
+      const active = button.dataset.filter === filter;
+      button.classList.toggle("active", active);
+      button.setAttribute("aria-pressed", String(active));
+    }
+    stopReveals(list);
+    list.innerHTML = renderCards(items);
+    initScrollAnimations(list);
+    count.textContent = items.length + (items.length === 1 ? " project" : " projects");
+    expand.setAttribute("aria-expanded", String(filter === "all"));
+    expand.textContent = filter === "all" ? "Show selected projects" : "View all " + projects.length + " projects";
+  }
 
-            const filter = button.dataset.filter;
-
-            const filteredProjects =
-                filter === "all"
-                    ? projects
-                    : projects.filter(project =>
-                          project.category.includes(filter)
-                      );
-
-            // Dispose only the outgoing cards, keeping other section animations intact.
-            ScrollTrigger.getAll().forEach(trigger => {
-                if (container.contains(trigger.trigger)) trigger.kill();
-            });
-
-            container.innerHTML = renderCards(filteredProjects);
-            initScrollAnimations(container);
-            ScrollTrigger.refresh();
-        });
-    });
+  buttons.forEach(button => button.addEventListener("click", () => select(button.dataset.filter)));
+  expand.addEventListener("click", () => {
+    select(expand.getAttribute("aria-expanded") === "true" ? "featured" : "all");
+    list.focus({ preventScroll: true });
+    document.querySelector("#project-filters").scrollIntoView({ block: "start" });
+  });
 }

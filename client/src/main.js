@@ -2,7 +2,7 @@ import "./css/style.css";
 import { inject } from '@vercel/analytics';
 import { Loader } from "./components/loader";
 import { initLoader } from "./animations/loaderAnimation";
-import { initHeroAnimation } from "./animations/heroAnimation";
+
 import { initScrollAnimations } from "./animations/scrollAnimations";
 import { initSmoothScroll } from "./js/smoothScroll";
 
@@ -17,7 +17,7 @@ import { Footer } from "./components/footer";
 
 
 import { initNavbar } from "./js/navbar";
-import { initSkills } from "./js/skills";
+
 import { initSkillsFilter } from "./js/skillsFilter";
 import { initProjectFilter } from "./js/projectFilter";
 import { initContact } from "./js/contact";
@@ -26,12 +26,14 @@ import { initContact } from "./js/contact";
 document.querySelector("#app").innerHTML = `
 ${Loader()}
 ${Navbar()}
+<main id="main" tabindex="-1">
 ${Hero()}
 ${About()}
-${Skills()}
 ${Projects()}
 ${PersonalProjects()}
+${Skills()}
 ${Contact()}
+</main>
 ${Footer()}
 `;
 
@@ -40,7 +42,7 @@ inject();
 
 initSmoothScroll();
 initNavbar();
-initSkills();
+
 initSkillsFilter();
 initProjectFilter();
 initPersonalProjects();

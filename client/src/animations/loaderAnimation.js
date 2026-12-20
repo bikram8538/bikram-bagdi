@@ -2,38 +2,24 @@ import gsap from "gsap";
 import { initHeroAnimation } from "./heroAnimation";
 
 export function initLoader() {
-  const tl = gsap.timeline();
-
-  tl.from("#loader-title", {
-    opacity: 0,
-    y: 40,
-    duration: 0.8,
-    ease: "power3.out",
-  })
-    .from(
-      "#loader-subtitle",
-      {
-        opacity: 0,
-        y: 20,
-        duration: 0.5,
-      },
-      "-=0.4"
-    )
-    .to("#loader-bar", {
-      width: "100%",
-      duration: 1.2,
-      ease: "power2.inOut",
-    })
-    .to("#loader", {
-      y: "-100%",
-      duration: 1,
-      ease: "power4.inOut",
-      delay: 0.3,
-    })
-    .call(() => {
-      initHeroAnimation();
-    })
-    .set("#loader", {
-      display: "none",
-    });
+  const loader = document.querySelector("#loader");
+  let repeat = false;
+  try {
+    repeat = sessionStorage.getItem("intro-seen") === "1";
+    sessionStorage.setItem("intro-seen", "1");
+  } catch { /* Storage may be disabled. */ }
+  if (repeat || location.hash || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    loader.remove();
+    return;
+  }
+  const finish = () => loader.remove();
+  const timer = setTimeout(finish, 1600);
+  gsap.timeline({ onComplete() {
+    clearTimeout(timer);
+    finish();
+    initHeroAnimation();
+  }})
+    .from("#loader-title, #loader-subtitle", { y: 10, opacity: 0, duration: 0.25 })
+    .to("#loader-bar", { width: "100%", duration: 0.45 })
+    .to(loader, { yPercent: -100, duration: 0.4, ease: "power3.inOut" });
 }

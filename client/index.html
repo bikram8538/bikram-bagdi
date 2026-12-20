@@ -118,6 +118,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="./src/assets/icons/favicon_io/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="./src/assets/icons/favicon_io/favicon-16x16.png" />
   <link rel="manifest" href="./src/assets/icons/favicon_io/site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 
 <body>
@@ -138,13 +139,12 @@
     </div>
 </div>
 
+  <a class="skip-link" href="#main">Skip to content</a>
   <div id="app">
     <!-- Readable initial content, replaced by the interactive portfolio when JavaScript loads. -->
-    <main class="max-w-7xl mx-auto px-5 py-16">
+    <main id="main" class="max-w-7xl mx-auto px-5 py-16">
       <h1>Bikram Bagdi — Frontend &amp; WordPress Developer</h1>
       <p>I'm Bikram Bagdi, a Frontend and WordPress Developer focused on building responsive websites using HTML, CSS, JavaScript, Tailwind CSS, WordPress, and Elementor Pro.</p>
-      <p>I go by Bikram, BB and BBagdi. You can find my professional work as @bikram8538 on GitHub, LinkedIn and Facebook.</p>
-      <p>I build fast, modern, responsive, SEO-friendly websites, with a focus on UI/UX, clean code and strong performance.</p>
       <h2>Official profiles</h2>
       <ul>
         <li><a href="https://github.com/bikram8538">GitHub — @bikram8538</a></li>
@@ -154,7 +154,7 @@
       </ul>
     </main>
   </div>
-  <div id="toast-container"></div>
+  <div id="toast-container" role="status"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
 

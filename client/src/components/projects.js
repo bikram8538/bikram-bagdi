@@ -1,9 +1,9 @@
-import { projects } from "../data/projectsData";
+import { projects, featuredProjects } from "../data/projectsData";
 import { projectFilters } from "../data/projectFilterData";
 
 export function renderProjectFilters(filters) {
-return filters.map((filter, index) => `
-<button class="filter-btn ${index === 0 ? " active" : "" }" data-filter="${filter.value}">${filter.label}</button>
+return [{ label: "Selected", value: "featured" }, ...filters].map((filter, index) => `
+<button type="button" aria-pressed="${index === 0}" aria-controls="projects-list" class="filter-btn ${index === 0 ? " active" : "" }" data-filter="${filter.value}">${filter.label}</button>
 `)
 .join("");
 }
@@ -25,9 +25,10 @@ return projects
 
                     <!-- Browser -->
                     <div class="browser-frame">
-                        <div class="project-image ${project.imageClass}"
-                            style="background-image:url('${project.image}')">
-                        </div>
+                        <img class="project-image" src="${project.image}"
+                            srcset="${project.small} 720w, ${project.image} 1440w"
+                            sizes="(max-width: 767px) 92vw, (max-width: 1280px) 54vw, 665px"
+                            loading="lazy" decoding="async" alt="${project.title} — ${project.type} preview">
                     </div>
 
                     <!-- Number -->
@@ -91,6 +92,10 @@ return projects
                 ${project.description}
             </p>
 
+            ${project.study ? `<details class="study">
+                <summary>Case study<span class="sr-only"> for ${project.title}</span></summary>
+                <p>${project.study}</p>
+            </details>` : ""}
             <div class="project-btns">
 
                 <a href="${project.live}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" aria-label="View live demo of ${project.title}">
@@ -137,33 +142,35 @@ return `
 
     <div class="max-w-7xl mx-auto px-5">
 
-        <div class="sec-top mb-20">
+        <div class="sec-top mb-12">
             <div>
                 <p class="flex items-center gap-3"><span class="inline-block h-px w-10 bg-accent"></span> <span
-                        class="sec-title text-[10px]">03</span><span
+                        class="sec-title text-[10px]">02</span><span
                         class="inline-block w-0.5 h-0.5 bg-secondary"></span><span
                         class="sec-title text-[10px]">WHAT HAVE I BUILT?</span></p>
             </div>
             <div class="sec-heading mt-8 max-w-xs md:max-w-[70ch]">
                 <h2>
-  Selected <i class="text-accent">Frontend & WordPress</i>
-  Development Projects.
+  Selected <i class="text-accent">projects</i>
 </h2>
             </div>
         </div>
 
-        <div id="project-filters" class="flex flex-wrap justify-center gap-3 mb-20">
+        <div id="project-filters" class="flex flex-wrap justify-start gap-3 mb-12">
 
             ${renderProjectFilters(projectFilters)}
 
         </div>
 
-        <div id="projects-list">
-            ${renderCards(projects)}
+        <p class="sr-only" role="status" id="project-count"></p>
+        <div id="projects-list" tabindex="-1">
+            ${renderCards(featuredProjects)}
         </div>
 
+        <div class="text-center mt-12">
+          <button class="btn btn-secondary" id="show-projects" aria-controls="projects-list" aria-expanded="false">View all ${projects.length} projects</button>
+        </div>
     </div>
-
 </section>
 `;
 }

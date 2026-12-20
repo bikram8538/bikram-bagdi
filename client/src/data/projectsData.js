@@ -1,13 +1,23 @@
-import inkIvory from "../assets/images/ink-ivory-banner.png";
-import finPocket from "../assets/images/fin-pocket.png";
-import aJobs from "../assets/images/ajobs.png";
-import equipMed from "../assets/images/equipmed.png"
-import finpocketDashboard from "../assets/images/finpocketDashboard.png"
-import websitesCalgary from "../assets/images/websitesCalgary.png"
-import opalStreet from "../assets/images/opalStreet.png"
-import rebuilto from "../assets/images/rebuilto.png"
-import fillo from "../assets/images/fillo.png"
-import portfolio from "../assets/images/portfolio.png"
+import inkIvory from "../assets/optimized/ink-ivory-banner-1440.webp";
+import inkIvorySmall from "../assets/optimized/ink-ivory-banner-720.webp";
+import finPocket from "../assets/optimized/fin-pocket-1440.webp";
+import finPocketSmall from "../assets/optimized/fin-pocket-720.webp";
+import aJobs from "../assets/optimized/ajobs-1440.webp";
+import aJobsSmall from "../assets/optimized/ajobs-720.webp";
+import equipMed from "../assets/optimized/equipmed-1440.webp";
+import equipMedSmall from "../assets/optimized/equipmed-720.webp";
+import finpocketDashboard from "../assets/optimized/finpocketDashboard-1440.webp";
+import finpocketDashboardSmall from "../assets/optimized/finpocketDashboard-720.webp";
+import websitesCalgary from "../assets/optimized/websitesCalgary-1440.webp";
+import websitesCalgarySmall from "../assets/optimized/websitesCalgary-720.webp";
+import opalStreet from "../assets/optimized/opalStreet-1440.webp";
+import opalStreetSmall from "../assets/optimized/opalStreet-720.webp";
+import rebuilto from "../assets/optimized/rebuilto-1440.webp";
+import rebuiltoSmall from "../assets/optimized/rebuilto-720.webp";
+import fillo from "../assets/optimized/fillo-1440.webp";
+import filloSmall from "../assets/optimized/fillo-720.webp";
+import portfolio from "../assets/optimized/portfolio-1440.webp";
+import portfolioSmall from "../assets/optimized/portfolio-720.webp";
 
 
 
@@ -17,12 +27,13 @@ export const projects = [
         title: "Ink & Ivory",
         mainTech: "Tailwind CSS",
         image: inkIvory,
+        small: inkIvorySmall,
         category: ["tailwind"],
         type: "Bookstore & Digital Library",
         date: "Mar 2025",
         role: "Frontend Development",
-        description:
-  "A responsive online bookstore frontend built with Tailwind CSS and jQuery, featuring a modern editorial-style interface, interactive content sections, and Swiper-powered components.",
+        description: "I built a bookstore interface that lets readers browse collections and explore individual books.",
+        study: "The challenge was to show several collections without crowding the page. I used Tailwind for the layout and Swiper for browsable shelves. Readers can move through one shelf while keeping their place on the page.",
         tech: [
             "Tailwind CSS",
             "jQuery",
@@ -38,12 +49,12 @@ export const projects = [
         title: "Fin Pocket",
         mainTech: "Custom CSS",
         image: finPocket,
+        small: finPocketSmall,
         category: ["custom-css"],
         type: "Finance Tracker",
         date: "Mar 2026",
         role: "HTML Frontend Development",
-        description:
-  "A responsive finance landing page built with HTML, custom CSS, and jQuery, featuring modern layouts, smooth animations, and a mobile-friendly user experience.",
+        description: "A finance landing page that introduces budgeting and savings tools through a sequence of illustrated sections.",
         tech: [
             "Custom CSS",
             "Jquery",
@@ -57,13 +68,13 @@ export const projects = [
         title: "FinPocket Dashboard",
         mainTech: "Grid Layout",
         image: finpocketDashboard,
-        imageClass: "bg-cover bg-top-left",
+        small: finpocketDashboardSmall,
         category: ["custom-css", "responsive-design"],
         type: "Finance Tracking Dashboard",
         date: "Mar 2026",
         role: "Frontend Development",
-        description:
-  "A responsive finance dashboard built with HTML and CSS Grid, featuring balance tracking, cashflow metrics, savings progress, category breakdowns, and recent transaction management.",
+        description: "I turned account balances, cash flow and recent transactions into a single dashboard view.",
+        study: "The overview has to work for a quick balance check and a closer look at individual transactions. I used CSS Grid to group related figures and kept the transaction list separate from the summary cards. This is a frontend demo with sample data.",
         tech: [
             "HTML5",
             "CSS Grid",
@@ -75,13 +86,13 @@ export const projects = [
         id: 4,
         title: "EquipMed",
         image: equipMed,
+        small: equipMedSmall,
         mainTech: "Custom CSS",
         category: ["custom-css", "responsive-design"],
         type: "Medical Equipment Catalog",
         date: "Jan 2026",
         role: "Frontend Development",
-        description:
-  "A responsive medical equipment marketplace frontend built with HTML, CSS, and JavaScript, featuring structured product categories and a clean interface for browsing diagnostic, surgical, and laboratory equipment.",
+        description: "A product catalog organized around diagnostic, surgical and laboratory equipment so visitors can browse by category.",
         tech: [
             "HTML5",
             "CSS3",
@@ -95,13 +106,12 @@ export const projects = [
         title: "Ajobs",
         mainTech: "Bootstrap",
         image: aJobs,
-        imageClass: "bg-cover bg-top scale-150",
+        small: aJobsSmall,
         category: ["bootstrap"],
         type: "Job Search & Portal",
         date: "Oct 2025",
         role: "Frontend Development",
-        description:
-  "A responsive job portal frontend built with Bootstrap and jQuery, featuring job category browsing, company listings, job postings, search-focused layouts, and scroll animations.",
+        description: "A job portal interface that connects category browsing, company profiles and job listings using Bootstrap and jQuery.",
         tech: [
             "Bootstrap",
             "Jquery",
@@ -115,14 +125,13 @@ export const projects = [
         id: 6,
         title: "Websites Calgary",
         mainTech: "WordPress",
-        image: websitesCalgary, // Make sure to import or define this image variable
-        imageClass: "bg-cover bg-center",
+        image: websitesCalgary,
+        small: websitesCalgarySmall,
         category: ["wordpress"],
         type: "Business Website",
         date: "Jul 2026",
         role: "WordPress Development",
-        description:
-  "A business website developed with WordPress and Elementor Pro, using PHP and MySQL.",
+        description: "A WordPress business site with Elementor Pro layouts for editing page content visually.",
         tech: [
             "Elementor Pro",
             "PHP",
@@ -135,14 +144,13 @@ export const projects = [
         id: 7,
         title: "Opal Street",
         mainTech: "WordPress",
-        image: opalStreet, // Make sure to import or define this image variable
-        imageClass: "bg-cover bg-center",
+        image: opalStreet,
+        small: opalStreetSmall,
         category: ["wordpress"],
         type: "Business Website",
         date: "Jul 2026",
         role: "WordPress Development",
-        description:
-  "A responsive business website developed with WordPress and Elementor, featuring custom layouts, mobile optimization, clear content structure, and streamlined navigation.",
+        description: "A business site built with Elementor, with responsive page layouts and a consistent navigation structure.",
         tech: [
             "WordPress",
             "PHP",
@@ -157,14 +165,14 @@ export const projects = [
         id: 8,
         title: "Rebuilto",
         mainTech: "WordPress",
-        image: rebuilto, // Import or define this image variable at the top
-        imageClass: "bg-cover bg-center",
+        image: rebuilto,
+        small: rebuiltoSmall,
         category: ["wordpress"],
         type: "Construction & Renovation", // Or "Business Website" / "Architecture"
         date: "Jul 2026",
         role: "WordPress Development",
-        description:
-  "A responsive construction and renovation website developed with WordPress and Elementor, featuring service pages, project showcases, custom layouts, and mobile-friendly design.",
+        description: "I organized renovation services and project examples into a WordPress site for visitors comparing construction work.",
+        study: "Service pages explain the type of work on offer. The project showcase gives visitors a way to see examples. I used Elementor for both layouts so their content can be edited visually in WordPress.",
         tech: [
             "WordPress",
             "PHP",
@@ -179,14 +187,13 @@ export const projects = [
         id: 9,
         title: "Fillo",
         mainTech: "WordPress",
-        image: fillo, // Import or define this image variable at the top
-        imageClass: "bg-cover bg-center",
+        image: fillo,
+        small: filloSmall,
         category: ["wordpress"],
         type: "Business Website",
         date: "Jul 2026",
         role: "WordPress Development",
-        description:
-  "A business website developed with WordPress and Elementor, using PHP, CSS3, and MySQL.",
+        description: "A business website with Elementor layouts and custom CSS for the presentation of its content.",
         tech: [
             "WordPress",
             "PHP",
@@ -201,14 +208,14 @@ export const projects = [
         id: 10,
         title: "Personal Portfolio",
         mainTech: "Vite + JavaScript",
-        image: portfolio, // Import or define this image variable at the top
-        imageClass: "bg-cover bg-center",
+        image: portfolio,
+        small: portfolioSmall,
         category: ["javascript", "tailwind"],
         type: "Portfolio Website",
         date: "Jul 2026",
         role: "Frontend Development",
-        description:
-  "A responsive developer portfolio built with Vite, JavaScript, and Tailwind CSS, showcasing frontend and WordPress projects with interactive filtering, animations, SEO optimization, and performance-focused development.",
+        description: "The portfolio you’re viewing. I built the project filters, scroll animations and theme switcher with JavaScript.",
+        study: "Filtering ten projects down to two used to leave the contact form invisible. The page was shorter but the animation still used its old position. I switched to viewport-based reveals so the form follows the layout as it changes.",
         tech: [
   "JavaScript",
   "Vite",
@@ -221,3 +228,6 @@ export const projects = [
     },
 
 ];
+
+// The order here determines the four projects on the landing page.
+export const featuredProjects = [1, 3, 8, 5].map(id => projects.find(project => project.id === id));
