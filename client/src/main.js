@@ -1,3 +1,4 @@
+import { initInstagram } from "./js/instagram";
 import "./css/style.css";
 import { inject } from '@vercel/analytics';
 import { Loader } from "./components/loader";
@@ -49,3 +50,4 @@ initPersonalProjects();
 initContact();
 initLoader();
 initScrollAnimations();
+initInstagram();

@@ -1,0 +1,19 @@
+.ig-panel,.ig-photo,.ig-photo::after { position:absolute; inset:0; }
+.ig-panel { background:#111; color:#fff; }
+.ig-photo { touch-action:pan-y pinch-zoom; }
+.ig-photo img { width:100%; height:100%; object-fit:cover; }
+.ig-photo::after { content:""; background:linear-gradient(transparent 46%,rgb(0 0 0/.93)); }
+.ig-switch,.ig-footer { position:absolute; display:flex; align-items:center; gap:5px; left:12px; }
+.ig-switch { top:12px; border-radius:40px; background:#101010db; padding:3px; }
+.ig-panel button { border-radius:32px; cursor:pointer; font:500 12px "Inter Tight",sans-serif; padding:0 14px; min-height:38px; }
+.ig-panel button[aria-pressed=true] { background:var(--accent); color:#101010; }
+.ig-panel :focus-visible { outline:2px solid white; outline-offset:-3px; }
+.ig-footer { right:12px; bottom:14px; pointer-events:none; }
+.ig-footer div { min-width:0; flex:1; padding:0 6px; }
+.ig-footer small,.ig-profile { font:400 10px/15px "JetBrains Mono",monospace; letter-spacing:.1em; text-transform:uppercase; }
+.ig-footer p { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font:500 15px/1.5 "Inter Tight",sans-serif; }
+.ig-footer button { pointer-events:auto; font-size:20px; width:42px; height:42px; padding:0; border:1px solid #ffffff70; background:#17171799; }
+.ig-footer button:hover { color:var(--accent); }
+.ig-profile { display:block; width:fit-content; margin-top:16px; color:var(--secondary); }
+.ig-profile:hover { text-decoration:underline; }
+#about-gallery [hidden] { display:none; }
