@@ -9,7 +9,7 @@ export function initSkillsFilter() {
     }
     for (const group of groups) {
       group.hidden = filter !== "all" && group.dataset.filter !== filter;
-      group.open = filter !== "all" && !group.hidden;
+      group.open = filter === "all" ? group === groups[0] : !group.hidden;
     }
   }));
 }

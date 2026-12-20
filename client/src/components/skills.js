@@ -1,6 +1,17 @@
 import { skillGroups } from "../data/skillsData";
 import { skillFilters } from "../data/skillFiltersData";
 
+import "../css/skills.css";
+
+const icons = {
+  1: "M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18",
+  2: "M2 12l10-5 10 5-10 5zM2 16l10 5 10-5M2 8l10-5 10 5",
+  3: "M9 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M6 8v8m3 3a3 3 0 1 1-6 0 3 3 0 1 1 6 0M21 5a3 3 0 1 1-6 0 3 3 0 1 1 6 0M18 8v1q0 4-5 4H9q-3 0-3 3",
+  4: "M4 6a8 3.5 0 1 0 16 0 8 3.5 0 1 0-16 0v12a8 3.5 0 0 0 16 0V6M4 12a8 3.5 0 0 0 16 0",
+  5: "M3 3l12 4 3 8-3 3-8-3zM3 3l6 6m4 2a2 2 0 1 1-4 0 2 2 0 1 1 4 0M13 20l7-7 2 2-7 7z",
+  6: "M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14",
+};
+
 export function Skills() {
   const categories = ["frontend", "cms", "tools", "backend", "tools", "learning"];
   return `
@@ -17,9 +28,17 @@ export function Skills() {
       </div>
       <div id="skill-list">
         ${skillGroups.map((group, index) => `
-          <details class="skill-row" data-filter="${categories[index]}">
-            <summary><span>${group.title}</span>
-              <span class="skill-names">${group.skills.map(skill => skill.name).join(" · ")}</span>
+          <details class="skill-row" data-filter="${categories[index]}" data-group="${group.id}" ${index === 0 ? "open" : ""}>
+            <summary>
+              <span class="skill-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[group.id]}"/></svg>
+              </span>
+              <span class="skill-title">${group.title}</span>
+              <span class="skill-count">${group.skills.length} skills</span>
+              <span class="skill-toggle" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+              </span>
+              <span class="skill-names" aria-hidden="true">${group.skills.map(skill => skill.name).join(" · ")}</span>
             </summary>
             <dl>${group.skills.map(skill => `<div>
               <dt>${skill.name}</dt><dd>${skill.description}</dd>
