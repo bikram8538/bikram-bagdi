@@ -35,9 +35,9 @@ const animations = {
   },
 };
 
-export function initScrollAnimations() {
+export function initScrollAnimations(root = document) {
 
-  const elements = document.querySelectorAll("[data-reveal]");
+  const elements = root.querySelectorAll("[data-reveal]");
 
   elements.forEach((element) => {
 

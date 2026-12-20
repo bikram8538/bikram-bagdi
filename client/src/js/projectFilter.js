@@ -1,3 +1,5 @@
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { initScrollAnimations } from "../animations/scrollAnimations";
 import { projects } from "../data/projectsData";
 import { renderCards } from "../components/projects";
 
@@ -21,7 +23,14 @@ export function initProjectFilter() {
                           project.category.includes(filter)
                       );
 
+            // Dispose only the outgoing cards, keeping other section animations intact.
+            ScrollTrigger.getAll().forEach(trigger => {
+                if (container.contains(trigger.trigger)) trigger.kill();
+            });
+
             container.innerHTML = renderCards(filteredProjects);
+            initScrollAnimations(container);
+            ScrollTrigger.refresh();
         });
     });
 }
