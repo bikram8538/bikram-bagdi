@@ -1,3 +1,4 @@
+import { sliderArrow } from "../components/sliderArrow";
 import "../css/instagram.css";
 
 export function initInstagram() {
@@ -39,8 +40,8 @@ async function loadGallery(gallery) {
     </div>
     <div class="ig-footer">
       <div aria-live="polite" aria-atomic="true"><small></small><p></p></div>
-      <button type="button" aria-label="Previous Instagram post">←</button>
-      <button type="button" aria-label="Next Instagram post">→</button>
+      <button type="button" aria-label="Previous Instagram post">${sliderArrow(-1)}</button>
+      <button type="button" aria-label="Next Instagram post">${sliderArrow(1)}</button>
     </div>`;
   const [play, featured, recent, prev, next] = panel.querySelectorAll("button");
   const link = panel.querySelector("a");

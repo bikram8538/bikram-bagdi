@@ -58,7 +58,7 @@ export function About() {
         </div>
       </div>
       <div id="about-gallery" class="w-full min-w-0 basis-full md:basis-[40%] lg:basis-[40%]">
-        <div data-reveal="zoom" class="group relative aspect-4/3 sm:aspect-4/5 overflow-hidden rounded-xl">
+        <div data-reveal="zoom" class="group relative aspect-4/5 overflow-hidden rounded-xl">
           <img src="${aboutImage}" srcset="${aboutImageSmall} 720w, ${aboutImage} 1440w" sizes="(max-width: 767px) 94vw, 490px" loading="lazy" decoding="async" alt="Bikram Bagdi, Frontend and WordPress Developer"
             class="h-full w-full object-cover transition-transform ease-out duration-300 group-hover:scale-110">
         </div>

@@ -709,7 +709,26 @@ details[open] summary::after { content:"−"; }
   .skill-row summary { grid-template-columns:1fr 1.5rem; gap:.6rem; }
   .skill-names { grid-column:1; font-size:.92rem; }
   .skill-row summary::after { grid-column:2; grid-row:1; }
-  .input-field { font-size:16px; }
+  .project-btns { gap:10px; }
+  .project-btns a.btn {
+    position:relative; min-height:38px; padding:6px 12px;
+    gap:6px; letter-spacing:.12em;
+  }
+  /* Keep a 44px tap target around the compact button. */
+  .project-btns a.btn::after { content:""; position:absolute; inset:-3px 0; }
+  .project-btns a.btn svg { width:14px; height:14px; }
+  #contact .grid-cols-12 { column-gap:0; }
+  .contact-image { width:76px; height:76px; top:-46px; right:8px; scale:1; object-fit:cover; }
+  .contact-card { padding:40px 16px 20px; }
+  .contact-list { font-size:14px; overflow-wrap:anywhere; }
+  #contact-form > .group { margin-bottom:16px; }
+  .input-field {
+    display:block; margin-top:6px; padding-block:9px;
+    font-size:16px; line-height:24px;
+  }
+  .input-textarea { height:104px; resize:vertical; }
+  .input-icon { top:50%; translate:0 -50%; }
+  .input-icon.top-8 { top:22px; }
 }
 @media (prefers-reduced-motion:reduce) {
   #loader { display:none; }

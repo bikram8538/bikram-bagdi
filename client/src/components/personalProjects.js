@@ -1,3 +1,4 @@
+import { sliderArrow } from "./sliderArrow";
 import { renderCards } from "./projects";
 import english from "../assets/images/prompt-relay-en.jpg";
 import hindi from "../assets/images/prompt-relay-hi.jpg";
@@ -12,9 +13,7 @@ const views = [
 function arrow(label, direction) {
   return `<button type="button" aria-label="${label} preview" aria-controls="relay-previews"
     class="size-11 grid place-items-center cursor-pointer border border-primary/25 rounded-full hover:bg-primary hover:text-background transition-colors focus-visible:outline-2 focus-visible:outline-offset-4">
-    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="${direction < 0 ? 'rotate-180' : ''}">
-      <path d="M3 12h17m-7-7 7 7-7 7"/>
-    </svg></button>`;
+    ${sliderArrow(direction)}</button>`;
 }
 
 const promptRelay = {
