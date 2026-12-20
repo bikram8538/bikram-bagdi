@@ -468,7 +468,7 @@ body,
 
 
   .contact-image {
-    @apply absolute -top-30 md:-top-35 -right-5 z-10 object-contain opacity-95 rounded-full border border-primary/10 cursor-none pointer-events-none select-none transition-all duration-300 ease-in-out scale-80 md:scale-100;
+    @apply absolute -top-35 right-0 z-10 object-cover opacity-95 rounded-full border border-primary/10 cursor-none pointer-events-none select-none transition-shadow duration-300 ease-in-out;
     box-shadow: 0 0 60px var(--box-shadow-primary);
   }
 
@@ -489,7 +489,7 @@ body,
   }
 
   .contact-card:hover .contact-image {
-    @apply border-accent/10 scale-105;
+    @apply border-accent/10;
     box-shadow: 0 0 60px var(--box-shadow-accent);
   }
 
@@ -718,8 +718,17 @@ details[open] summary::after { content:"−"; }
   .project-btns a.btn::after { content:""; position:absolute; inset:-3px 0; }
   .project-btns a.btn svg { width:14px; height:14px; }
   #contact .grid-cols-12 { column-gap:0; }
-  .contact-image { width:76px; height:76px; top:-46px; right:8px; scale:1; object-fit:cover; }
-  .contact-card { padding:40px 16px 20px; }
+  .contact-card {
+    --portrait-size:clamp(140px, 40vw, 168px);
+    margin-top:calc(var(--portrait-size) / 2);
+    padding:calc(var(--portrait-size) / 2 + 18px) 16px 20px;
+  }
+  .contact-image {
+    width:var(--portrait-size);
+    height:var(--portrait-size);
+    top:calc(var(--portrait-size) / -2);
+    right:12px;
+  }
   .contact-list { font-size:14px; overflow-wrap:anywhere; }
   #contact-form > .group { margin-bottom:16px; }
   .input-field {
@@ -729,6 +738,17 @@ details[open] summary::after { content:"−"; }
   .input-textarea { height:104px; resize:vertical; }
   .input-icon { top:50%; translate:0 -50%; }
   .input-icon.top-8 { top:22px; }
+}
+@media (min-width:768px) {
+  .contact-card { padding-top:80px; }
+  .contact-image { height:200px; }
+}
+@keyframes contact-breathe {
+  0%, 100% { transform:scale(1); }
+  50% { transform:scale(1.045); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .contact-image { animation:contact-breathe 4.4s ease-in-out infinite; }
 }
 @media (prefers-reduced-motion:reduce) {
   #loader { display:none; }
