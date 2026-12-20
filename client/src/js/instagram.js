@@ -35,7 +35,7 @@ async function loadGallery(gallery) {
     <a target="_blank" rel="noopener noreferrer" class="ig-photo"></a>
     <div class="ig-track" aria-hidden="true"></div>
     <div class="ig-switch">
-      <button type="button">Featured</button><button type="button">Recent</button>
+      <button type="button" class="btn">Featured</button><button type="button" class="btn">Recent</button>
     </div>
     <div class="ig-footer">
       <div aria-live="polite" aria-atomic="true"><small></small><p></p></div>
