@@ -17,9 +17,15 @@ export function initSkillsFilter() {
   for (const group of groups) {
     const summary = group.querySelector("summary");
     summary.addEventListener("click", () => {
-      requestAnimationFrame(() => {
-        if (group.open && summary.getBoundingClientRect().top < 64) {
-          group.scrollIntoView({ block: "start", behavior: "instant" });
+      if (group.open) return;
+      const previous = document.querySelector(".skill-row[open]");
+      const start = performance.now();
+      requestAnimationFrame(function keepHeadingVisible(now) {
+        if (!group.open || group.hidden) return;
+        const top = summary.getBoundingClientRect().top;
+        if (top < 76) window.scrollBy({ top:top - 76, behavior:"instant" });
+        if (previous && now - start < 440) {
+          requestAnimationFrame(keepHeadingVisible);
         }
       });
     });

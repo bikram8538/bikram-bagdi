@@ -48,8 +48,6 @@
 .skill-toggle svg { transition:transform .26s ease; }
 .skill-row[open] .skill-toggle { background:var(--ink); color:var(--background); }
 .skill-row[open] .skill-toggle svg { transform:rotate(180deg); }
-.skill-row[open] .skill-names { display:none; }
-.skill-row[open] summary { grid-template-areas:"icon title count toggle"; }
 .skill-row[open] .skill-title,.skill-row[open] .skill-count { color:var(--ink); }
 @media (hover:hover) {
   .skill-row:not([open]):has(summary:hover) { border-color:var(--ink); }
@@ -80,4 +78,34 @@
   .skill-names { display:none; }
   .skill-row dl { grid-template-columns:1fr; margin:0 16px; gap:18px; padding:18px 0; }
   .skill-row dd { margin-top:4px; line-height:1.65; }
+}
+
+.skill-row[open] .skill-names { height:0; overflow:hidden; opacity:0; }
+@media (prefers-reduced-motion:no-preference) {
+  .skill-row { overflow-anchor:none; }
+  .skill-title,.skill-count { transition:color .24s ease; }
+  @supports (interpolate-size:allow-keywords) and selector(details::details-content) {
+    .skill-row::details-content {
+      interpolate-size:allow-keywords;
+      height:0;
+      overflow:clip;
+      opacity:0;
+      transition:height .36s cubic-bezier(.25,.8,.3,1), opacity .24s ease,
+        content-visibility .36s allow-discrete;
+    }
+    .skill-row[open]::details-content { height:auto; opacity:1; }
+    .skill-names {
+      interpolate-size:allow-keywords;
+      height:auto;
+      overflow:clip;
+      transition:height .36s cubic-bezier(.25,.8,.3,1), opacity .2s;
+    }
+
+  }
+  @supports not ((interpolate-size:allow-keywords) and selector(details::details-content)) {
+    .skill-row[open] dl { animation:skill-enter .32s ease-out; }
+  }
+}
+@keyframes skill-enter {
+  from { opacity:0; transform:translateY(-8px); }
 }

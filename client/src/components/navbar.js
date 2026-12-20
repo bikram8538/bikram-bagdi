@@ -7,11 +7,11 @@ return `
     <div class="max-w-7xl mx-auto px-5">
       <div class="nav-wraper flex justify-between h-16 items-center">
         <div class="sm:basis-[20%]">
-          <a class="text-primary font-primary text-xl leading-none tracking-tight active" data-status="active"
-            aria-current="page" href="/" aria-label="Bikram Bagdi — Home">Bikram <span class="text-secondary">.</span></a>
+          <a class="text-primary font-primary text-xl whitespace-nowrap leading-none tracking-tight active" data-status="active"
+            aria-current="page" href="/" aria-label="Bikram Bagdi — Home">Bikram Bagdi<span class="text-accent">.</span></a>
         </div>
         <nav class="hidden sm:block basis-[60%]">
-          <ul class="flex justify-center gap-8 lg:gap-12 items-baseline">
+          <ul class="flex justify-center gap-4 md:gap-8 lg:gap-12 items-baseline">
             <li><a href="#hero" class="navlink">Home<span class="active-dot"></span></a></li>
             <li><a href="#about" class="navlink">About<span class="active-dot"></span></a></li>
             <li><a href="#projects" class="navlink">Projects<span class="active-dot"></span></a></li>
