@@ -1,0 +1,64 @@
+/* Only the fixed backdrop interpolates the three colours. Each frame keeps
+   its own palette even while two projects are visible together. */
+@property --wash-start { syntax:"<color>"; inherits:false; initial-value:transparent; }
+@property --wash-mid { syntax:"<color>"; inherits:false; initial-value:transparent; }
+@property --wash-end { syntax:"<color>"; inherits:false; initial-value:transparent; }
+
+#main { isolation:isolate; }
+#main > section.bg-background { background-color:transparent; }
+#main::before {
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  --wash-start:color-mix(in srgb, var(--project-tone, var(--background)) 21%, var(--background));
+  --wash-mid:color-mix(in srgb, var(--project-shade, var(--background)) 28%, var(--background));
+  --wash-end:color-mix(in srgb, var(--project-glow, var(--background)) 14%, var(--background));
+  background:linear-gradient(130deg, var(--wash-start), var(--wash-mid) 53%, var(--wash-end));
+}
+.light #main::before {
+  --wash-mid:color-mix(in srgb, var(--project-shade, var(--background)) 5%, var(--background));
+}
+@media (prefers-reduced-motion:no-preference) {
+  #main::before {
+    transition:--wash-start 720ms ease, --wash-mid 720ms ease, --wash-end 720ms ease;
+  }
+}
+
+html.project-in-view {
+  --accent:color-mix(in srgb, var(--project-tone) 52%, white);
+  --secondary:#d1d1d1;
+}
+html.light.project-in-view {
+  --accent:color-mix(in srgb, var(--project-tone) 36%, black);
+  --secondary:#484848;
+}
+.project-in-view .navbar {
+  background-color:color-mix(in srgb, var(--project-tone) 12%, var(--background) 81%);
+  transition:background-color 720ms ease;
+}
+.project-in-view .navbar::after {
+  background:linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity:.4;
+}
+.preview-gradient {
+  background:linear-gradient(130deg, var(--tone), var(--shade) 52%, var(--glow));
+}
+.project-main-tech {
+  background:color-mix(in srgb, var(--background) 90%, var(--tone));
+  color:var(--primary);
+  border-color:color-mix(in srgb, var(--tone) 50%, var(--background));
+}
+.preview-wrapper .browser-frame { border-color:color-mix(in srgb, var(--tone) 45%, transparent); }
+
+.project-in-view .project-btns .btn-primary:not(:hover) {
+  color:var(--accent);
+  background-color:color-mix(in srgb, var(--primary) 7%, var(--background));
+}
+@media (prefers-reduced-motion:no-preference) {
+  .study summary, .study summary::after, .project-description, .project-type {
+    transition:color 480ms ease;
+  }
+}
+.project-in-view #menu-btn svg { stroke:var(--accent); transition:stroke 480ms ease; }

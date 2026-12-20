@@ -12,7 +12,8 @@ export function renderCards(projects) {
 return projects
 .map(
 (project, index) => `
-<div class="project-card-wraper">
+<div class="project-card-wraper"
+     style="--tone:${project.palette[0]}; --shade:${project.palette[1]}; --glow:${project.palette[2]}">
     <article class="grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-8 md:items-center">
 
         <!-- Left -->

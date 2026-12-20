@@ -18,6 +18,7 @@ function arrow(label, direction) {
 
 const promptRelay = {
   title: "Prompt Relay",
+  palette: ["#38d59e", "#10473c", "#c1ed66"],
   type: "ChatGPT Project Migration Kit",
   role: "Frontend Development",
   mainTech: "JavaScript",

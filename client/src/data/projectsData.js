@@ -24,6 +24,7 @@ import portfolioSmall from "../assets/optimized/portfolio-720.webp";
 export const projects = [
     {
         id: 1,
+        palette: ["#bc2947", "#4c101e", "#f2bc77"],
         title: "Ink & Ivory",
         mainTech: "Tailwind CSS",
         image: inkIvory,
@@ -46,6 +47,7 @@ export const projects = [
 
     {
         id: 2,
+        palette: ["#a3ed22", "#243916", "#5cba54"],
         title: "Fin Pocket",
         mainTech: "Custom CSS",
         image: finPocket,
@@ -65,6 +67,7 @@ export const projects = [
     },
     {
         id: 3,
+        palette: ["#c2d854", "#35361d", "#9eac68"],
         title: "FinPocket Dashboard",
         mainTech: "Grid Layout",
         image: finpocketDashboard,
@@ -84,6 +87,7 @@ export const projects = [
     },
     {
         id: 4,
+        palette: ["#7068ed", "#16369f", "#26d5ee"],
         title: "EquipMed",
         image: equipMed,
         small: equipMedSmall,
@@ -103,6 +107,7 @@ export const projects = [
     },
     {
         id: 5,
+        palette: ["#93bdff", "#243e6b", "#5082be"],
         title: "Ajobs",
         mainTech: "Bootstrap",
         image: aJobs,
@@ -123,6 +128,7 @@ export const projects = [
     },
     {
         id: 6,
+        palette: ["#eee43a", "#4d4610", "#f8b538"],
         title: "Websites Calgary",
         mainTech: "WordPress",
         image: websitesCalgary,
@@ -142,6 +148,7 @@ export const projects = [
     },
     {
         id: 7,
+        palette: ["#dfaf7b", "#774932", "#fae4bd"],
         title: "Opal Street",
         mainTech: "WordPress",
         image: opalStreet,
@@ -163,6 +170,7 @@ export const projects = [
     },
     {
         id: 8,
+        palette: ["#ff7f32", "#562e24", "#9e9b8d"],
         title: "Rebuilto",
         mainTech: "WordPress",
         image: rebuilto,
@@ -185,6 +193,7 @@ export const projects = [
     },
     {
         id: 9,
+        palette: ["#86a7bf", "#203653", "#c4975e"],
         title: "Fillo",
         mainTech: "WordPress",
         image: fillo,
@@ -206,6 +215,7 @@ export const projects = [
     },
     {
         id: 10,
+        palette: ["#ffbb48", "#563418", "#ffe4ad"],
         title: "Personal Portfolio",
         mainTech: "Vite + JavaScript",
         image: portfolio,

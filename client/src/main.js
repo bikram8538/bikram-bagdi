@@ -20,6 +20,7 @@ import { Footer } from "./components/footer";
 import { initNavbar } from "./js/navbar";
 
 import { initSkillsFilter } from "./js/skillsFilter";
+import { initProjectColors } from "./js/projectColors";
 import { initProjectFilter } from "./js/projectFilter";
 import { initContact } from "./js/contact";
 // import { showToast } from "./js/toast";
@@ -46,6 +47,7 @@ initNavbar();
 
 initSkillsFilter();
 initProjectFilter();
+initProjectColors();
 initPersonalProjects();
 initContact();
 initLoader();
