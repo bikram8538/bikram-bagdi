@@ -17,7 +17,7 @@ function arrow(label, direction) {
     ${sliderArrow(direction)}</button>`;
 }
 
-const promptRelay = {
+export const promptRelay = {
   title: "Prompt Relay",
   palette: ["#38d59e", "#10473c", "#c1ed66"],
   type: "ChatGPT Project Migration Kit",
@@ -52,11 +52,11 @@ export function PersonalProjects() {
       <h2 id="personal-title" class="mt-7 mb-20 md:mb-24">Personal <i class="text-accent">Projects</i></h2>
       ${renderCards([promptRelay])}
     </div>
-    <article class="max-w-7xl mx-auto px-5 mt-14">
+    <article id="orki-gallery" class="max-w-7xl mx-auto px-5 mt-14">
       <div class="plugin-note">
         <div><p class="sec-title text-[11px] mb-3">WordPress plugin</p><h3>Orki Gallery</h3></div>
         <p class="text-secondary leading-relaxed">Arrange images and videos from the WordPress Media Library, preview six layouts and embed the gallery with a shortcode, Gutenberg block or Elementor widget.</p>
-        <a class="btn btn-secondary" href="https://github.com/bikram8538/Orki-Gallery" target="_blank" rel="noopener noreferrer" aria-label="View Orki Gallery source on GitHub">View code ${buttonIcon("external")}</a>
+        <a class="btn btn-secondary" href="https://github.com/bikram8538/Orki-Gallery" target="_blank" rel="noopener noreferrer" aria-label="View code for Orki Gallery on GitHub">View code ${buttonIcon("external")}</a>
       </div>
     </article>
   </section>`;

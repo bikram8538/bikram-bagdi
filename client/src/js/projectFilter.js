@@ -8,6 +8,7 @@ export function initProjectFilter() {
   const list = document.querySelector("#projects-list");
   const expand = document.querySelector("#show-projects");
   const count = document.querySelector("#project-count");
+  document.getElementById("more-work")?.remove();
   let filter = "featured";
   let base = featuredProjects;
 

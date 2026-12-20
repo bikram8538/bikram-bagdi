@@ -1,7 +1,6 @@
 import { skillGroups } from "../data/skillsData";
 import { skillFilters } from "../data/skillFiltersData";
 
-import "../css/skills.css";
 
 const icons = {
   1: "M8 6l-6 6 6 6m8-12 6 6-6 6M14 3l-4 18",

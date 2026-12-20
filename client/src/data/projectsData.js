@@ -59,7 +59,7 @@ export const projects = [
         description: "A finance landing page that introduces budgeting and savings tools through a sequence of illustrated sections.",
         tech: [
             "Custom CSS",
-            "Jquery",
+            "jQuery",
             "AOS"
         ],
         live: "https://bikram8538.github.io/fin-pocket/",
@@ -108,7 +108,7 @@ export const projects = [
     {
         id: 5,
         palette: ["#93bdff", "#243e6b", "#5082be"],
-        title: "Ajobs",
+        title: "AJobs",
         mainTech: "Bootstrap",
         image: aJobs,
         small: aJobsSmall,
@@ -119,7 +119,7 @@ export const projects = [
         description: "A job portal interface that connects category browsing, company profiles and job listings using Bootstrap and jQuery.",
         tech: [
             "Bootstrap",
-            "Jquery",
+            "jQuery",
             "AOS",
             "GitHub"
         ],
@@ -143,7 +143,7 @@ export const projects = [
             "PHP",
             "MySQL"
         ],
-        live: "https://websitescalgary.great-site.net/?i=1",
+        live: null,
         github: "", // Leave blank or remove if the code is private
     },
     {
@@ -165,7 +165,7 @@ export const projects = [
             "Elementor", // Update based on page builders or plugins used
             "MySQL"
         ],
-        live: "https://opal-street.free.nf/?i=1",
+        live: null,
         github: "", // Leave blank or remove if the source code is private
     },
     {
@@ -188,7 +188,7 @@ export const projects = [
             "Elementor", // Adjust page builder or plugins as needed
             "MySQL"
         ],
-        live: "https://rebuilto.talk4fun.net/",
+        live: null,
         github: "", // Leave blank or remove if private
     },
     {
@@ -210,7 +210,7 @@ export const projects = [
             "Elementor", // Adjust page builder or plugins as needed
             "MySQL"
         ],
-        live: "https://fillo.loveslife.biz/?i=1",
+        live: null,
         github: "", // Leave blank or remove if private
     },
     {

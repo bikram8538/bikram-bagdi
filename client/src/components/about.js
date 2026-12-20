@@ -44,7 +44,7 @@ export function About() {
 
               </span>2px matters
             </li>
-            <span class="hidden sm:block border-[0.5px] sm:border"></span>
+            <li aria-hidden="true" class="hidden sm:block border-[0.5px] sm:border"></li>
             <li data-reveal="up" class="font-secondary text-[10px] uppercase text-secondary items-center flex gap-1 sm:gap-2"><span
                 class="inline-flex">
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
@@ -59,7 +59,7 @@ export function About() {
       </div>
       <div id="about-gallery" class="w-full min-w-0 basis-full md:basis-[40%] lg:basis-[40%]">
         <div data-reveal="zoom" class="group relative aspect-4/5 overflow-hidden rounded-xl">
-          <img src="${aboutImage}" srcset="${aboutImageSmall} 720w, ${aboutImage} 1440w" sizes="(max-width: 767px) 94vw, 490px" loading="lazy" decoding="async" alt="Bikram Bagdi, Frontend and WordPress Developer"
+          <img src="${aboutImage}" srcset="${aboutImageSmall} 720w, ${aboutImage} 1440w" sizes="(max-width: 767px) 94vw, 490px" loading="lazy" decoding="async" width="1440" height="1440" alt="Bikram Bagdi at Sector V metro station"
             class="h-full w-full object-cover transition-transform ease-out duration-300 group-hover:scale-110">
         </div>
         <div

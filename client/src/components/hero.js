@@ -29,7 +29,7 @@ return `
         </div>
         <div id="hero-description" class="sec-about max-w-xl mt-8">
           <p>
-            I turn Figma designs into responsive websites. I also build WordPress sites and WooCommerce stores that teams can update themselves.
+            I turn Figma designs into responsive websites. I build WordPress sites with Elementor and WooCommerce stores that teams can update themselves.
           </p>
         </div>
         <div id="hero-buttons" class="hero-actions">
@@ -52,8 +52,8 @@ return `
           <a href="https://www.linkedin.com/in/bikram8538/" target="_blank" rel="noreferrer noopener"
             class="hero-social">LinkedIn</a>
           <a href="mailto:bikram8538@gmail.com" class="hero-social">Email</a>
-          <a href="https://figma.com/bikrammac8538" target="_blank" rel="noreferrer noopener"
-            class="hidden hero-social sm:inline">Figma</a>
+          <a href="#personal-projects"
+            class="hidden hero-social sm:inline">Personal projects</a>
         </div>
         <!-- <div class="sec-about mt-4">
           <ul class="flex flex-row sm:flex-row gap-2.5">
@@ -92,7 +92,7 @@ return `
       </div>
     </div>
   </div>
-  <a href="#about" class="hero-scroll group">
+  <a href="#about" aria-label="Scroll to About" class="hero-scroll group">
 
     <!-- Mouse -->
     <div

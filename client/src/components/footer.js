@@ -43,7 +43,7 @@ return `
             <nav>
                 <ul class="flex flex-wrap justify-center md:justify-end gap-x-8 gap-y-3">
 
-                    <li><a href="#hero" aria-label="Back to top" class="footer-link">Home</a></li>
+                    <li><a href="#hero" aria-label="Home, back to top" class="footer-link">Home</a></li>
                     <li><a href="#about" class="footer-link">About</a></li>
                     <li><a href="#projects" class="footer-link">Projects</a></li>
                     <li><a href="#personal-projects" class="footer-link">Personal Projects</a></li>
