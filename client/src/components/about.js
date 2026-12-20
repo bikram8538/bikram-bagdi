@@ -8,7 +8,7 @@ export function About() {
         <div>
           <p class="flex items-center gap-3"><span class="inline-block h-px w-10 bg-accent"></span> <span
               class="sec-title text-[10px]">01</span><span class="inline-block w-0.5 h-0.5 bg-secondary"></span><span
-              class="sec-title text-[10px]">WHO IS BIKRAM?</span></p>
+              class="sec-title text-[10px]">WHO IS BIKRAM BAGDI?</span></p>
         </div>
         <div class="sec-heading mt-8 max-w-xs md:max-w-md">
           <h2 data-reveal="up">
@@ -25,6 +25,7 @@ export function About() {
             work
             smoothly across every device.
           </p>
+          <p data-reveal="up" class="mt-4">I go by Bikram, BB and BBagdi. You can find my professional work as @bikram8538 on GitHub, LinkedIn and Facebook.</p>
           <div class="border-l border-accent max-w-[43ch] sm:max-w-[54ch] mt-6 text-left rounded-2xl">
             <p data-reveal="up" class="pl-5 py-2"><em>Outside of coding</em>, I'm probably nudging a margin by 2px because something still
               feels "slightly off." Thankfully, users usually notice the final result — not the extra ten minutes it
