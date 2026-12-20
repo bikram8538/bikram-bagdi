@@ -28,14 +28,14 @@ export function Skills() {
       </div>
       <div id="skill-list">
         ${skillGroups.map((group, index) => `
-          <details class="skill-row" data-filter="${categories[index]}" data-group="${group.id}" ${index === 0 ? "open" : ""}>
+          <details name="portfolio-skills" class="skill-row rounded-xl" data-filter="${categories[index]}" data-group="${group.id}" ${index === 0 ? "open" : ""}>
             <summary>
-              <span class="skill-icon" aria-hidden="true">
+              <span class="skill-icon rounded-full" aria-hidden="true">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="${icons[group.id]}"/></svg>
               </span>
-              <span class="skill-title">${group.title}</span>
-              <span class="skill-count">${group.skills.length} skills</span>
-              <span class="skill-toggle" aria-hidden="true">
+              <span class="skill-title font-primary text-2xl md:text-3xl lg:text-[2rem] leading-[1.1] tracking-tight">${group.title}</span>
+              <span class="skill-count font-secondary text-[10px] md:text-[11px] tracking-[0.18em] uppercase font-light">${group.skills.length} skills</span>
+              <span class="skill-toggle rounded-full" aria-hidden="true">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
               </span>
               <span class="skill-names" aria-hidden="true">${group.skills.map(skill => skill.name).join(" · ")}</span>
