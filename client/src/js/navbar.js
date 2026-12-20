@@ -87,7 +87,7 @@ export function initNavbar() {
     sections.forEach((section) => {
       const top = section.offsetTop;
       const height = section.offsetHeight;
-      const id = section.id;
+      const id = section.id === "personal-projects" ? "projects" : section.id;
 
       if (
         scrollPosition >= top &&

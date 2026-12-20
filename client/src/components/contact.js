@@ -7,7 +7,7 @@ export function Contact() {
         <div class="sec-top mb-20">
             <div>
                 <p class="flex items-center gap-3"><span class="inline-block h-px w-10 bg-accent"></span> <span
-                        class="sec-title text-[10px]">04</span><span
+                        class="sec-title text-[10px]">05</span><span
                         class="inline-block w-0.5 h-0.5 bg-secondary"></span><span class="sec-title text-[10px]">HOW
                         CAN WE WORK TOGETHER?</span></p>
             </div>

@@ -11,6 +11,7 @@ import { Hero } from "./components/hero";
 import { About } from "./components/about";
 import { Skills } from "./components/skills";
 import { Projects } from "./components/projects";
+import { PersonalProjects, initPersonalProjects } from "./components/personalProjects";
 import { Contact } from "./components/contact";
 import { Footer } from "./components/footer";
 
@@ -29,6 +30,7 @@ ${Hero()}
 ${About()}
 ${Skills()}
 ${Projects()}
+${PersonalProjects()}
 ${Contact()}
 ${Footer()}
 `;
@@ -41,6 +43,7 @@ initNavbar();
 initSkills();
 initSkillsFilter();
 initProjectFilter();
+initPersonalProjects();
 initContact();
 initLoader();
 initScrollAnimations();
