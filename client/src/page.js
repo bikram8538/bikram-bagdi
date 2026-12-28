@@ -3,6 +3,7 @@ import { Loader } from "./components/loader";
 import { Navbar } from "./components/navbar";
 import { Hero } from "./components/hero";
 import { About } from "./components/about";
+import { Services } from "./components/services";
 import { Projects } from "./components/projects";
 import { PersonalProjects, promptRelay } from "./components/personalProjects";
 import { Skills } from "./components/skills";
@@ -11,7 +12,7 @@ import { Footer } from "./components/footer";
 import { featuredProjects } from "./data/projectsData";
 
 export function render(html) {
-  const main = [Hero, About, Projects, PersonalProjects, Skills, Contact]
+  const main = [Hero, About, Services, Projects, PersonalProjects, Skills, Contact]
     .map(component => component()).join("\n");
   const page = `${Loader()}${Navbar()}<main id="main" tabindex="-1">
     ${main}

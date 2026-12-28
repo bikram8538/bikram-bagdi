@@ -6,21 +6,22 @@ return `
   <div class="navbar">
     <div class="max-w-7xl mx-auto px-5">
       <div class="nav-wraper flex justify-between h-16 items-center">
-        <div class="sm:basis-[20%]">
+        <div class="lg:basis-[16%]">
           <a class="text-primary font-primary text-xl whitespace-nowrap leading-none tracking-tight active" data-status="active"
             aria-current="page" href="/" aria-label="Bikram Bagdi — Home">Bikram Bagdi<span class="text-accent">.</span></a>
         </div>
-        <nav class="hidden sm:block basis-[60%]">
-          <ul class="flex justify-center gap-4 md:gap-8 lg:gap-12 items-baseline">
+        <nav aria-label="Primary navigation" class="hidden lg:block basis-[68%]">
+          <ul class="flex justify-center gap-5 xl:gap-9 items-baseline">
             <li><a href="#hero" class="navlink">Home<span class="active-dot"></span></a></li>
             <li><a href="#about" class="navlink">About<span class="active-dot"></span></a></li>
+            <li><a href="#services" class="navlink">Services<span class="active-dot"></span></a></li>
             <li><a href="#projects" class="navlink">Projects<span class="active-dot"></span></a></li>
             <li><a href="#skills" class="navlink">Skills<span class="active-dot"></span></a></li>
             <li><a href="#contact" class="navlink">Contact<span class="active-dot"></span></a></li>
           </ul>
         </nav>
 
-        <div class="sm:basis-[20%] flex items-center justify-end gap-2 sm:gap-4">
+        <div class="lg:basis-[16%] flex items-center justify-end gap-2 sm:gap-4">
           <button id="theme-toggle" aria-label="Light theme" aria-pressed="false"
             class="flex h-10 w-10 items-center justify-center transition-all hover:text-[#ffc36c] text-accent cursor-pointer">
 
@@ -40,7 +41,7 @@ return `
 
           </button>
 
-          <button id="menu-btn" aria-controls="offcanvas" aria-expanded="false" aria-label="Navigation menu" class="cursor-pointer sm:hidden z-50">
+          <button id="menu-btn" aria-controls="offcanvas" aria-expanded="false" aria-label="Navigation menu" class="cursor-pointer lg:hidden z-50">
             <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.6"
               stroke="#fbb45e" class="size-6">
               <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
@@ -62,10 +63,11 @@ return `
   <aside inert id="offcanvas"
     class="fixed top-0 right-0 h-screen w-80 max-w-full bg-background translate-x-full transition-transform duration-500 z-40">
 
-    <nav class="mt-24 px-8">
+    <nav aria-label="Mobile navigation" class="mt-24 px-8">
       <ul class="flex flex-col gap-5 items-center">
         <li><a href="#hero" class="navlink">Home</a></li>
         <li><a href="#about" class="navlink">About</a></li>
+        <li><a href="#services" class="navlink">Services</a></li>
         <li><a href="#projects" class="navlink">Projects</a></li>
         <li><a href="#skills" class="navlink">Skills</a></li>
         <li><a href="#contact" class="navlink">Contact</a></li>
