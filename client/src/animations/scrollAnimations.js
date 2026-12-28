@@ -11,12 +11,13 @@ const running = new Map();
 function reveal(target) {
   const image = target.matches(".project-image-col");
   const copy = target.matches(".project-content");
-  const parts = copy ? target.querySelectorAll(":scope > :not(.hidden)") : target;
+  const social = target.matches(".social-profile-track");
+  const parts = social ? target.children : copy ? target.querySelectorAll(":scope > :not(.hidden)") : target;
   const tween = gsap.from(parts, {
-    ...(image ? { y: 28, scale: 0.975 } : copy ? { y: 16 } : offsets[target.dataset.reveal] || {}),
+    ...(image ? { y: 28, scale: 0.975 } : social ? { x: 22 } : copy ? { y: 16 } : offsets[target.dataset.reveal] || {}),
     opacity: image ? 0.72 : 0.4,
     duration: image ? 0.78 : 0.55,
-    stagger: copy ? 0.045 : 0,
+    stagger: social ? 0.065 : copy ? 0.045 : 0,
     ease: "power3.out",
     clearProps: "opacity,transform",
     onComplete: () => running.delete(target),
@@ -50,4 +51,13 @@ export function stopReveals(root) {
 reduced.addEventListener("change", () => {
   if (reduced.matches) stopReveals(document);
   else initScrollAnimations();
+});
+
+// A visitor can tab into a reveal while it is still playing.
+document.addEventListener("focusin", event => {
+  for (const [target, tween] of running) {
+    if (!target.contains(event.target)) continue;
+    tween.revert();
+    running.delete(target);
+  }
 });

@@ -1,0 +1,179 @@
+/* New sections follow the existing editorial typography and theme tokens. */
+.services-heading, .social-profiles-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.services-heading { margin-bottom: clamp(1.5rem, 4vw, 3rem); }
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(.85rem, 2vw, 1.5rem);
+}
+.service-card-slot { min-width: 0; }
+.service-card {
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  background: var(--card);
+  color: var(--primary);
+  transition: border-color .25s ease, box-shadow .35s ease, transform .35s cubic-bezier(.22,1,.36,1);
+}
+.light .service-card {
+  border-color: #ded9d2;
+  box-shadow: 0 5px 18px rgb(30 25 15 / .035);
+}
+.service-card summary {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  padding: clamp(1.25rem, 2.7vw, 2rem);
+  cursor: pointer;
+  border-radius: inherit;
+  list-style: none;
+}
+.service-card summary::-webkit-details-marker { display: none; }
+.service-icon, .social-profile-icon {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--border));
+  border-radius: .85rem;
+  background: color-mix(in srgb, var(--accent) 9%, var(--card));
+  color: var(--accent);
+}
+.service-title {
+  display: block;
+  font: 400 clamp(1.85rem, 2.75vw, 2.45rem)/1.05 var(--font-primary);
+  letter-spacing: -.025em;
+}
+.service-description {
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+.service-expand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 1rem;
+  gap: .75rem;
+  color: var(--accent);
+  font: 500 .75rem/1.4 var(--font-secondary);
+}
+.service-plus {
+  font: 400 1.5rem/1 var(--font-secondary);
+  transition: transform .3s ease;
+}
+.service-card[open] {
+  border-color: var(--accent);
+  box-shadow: 0 12px 32px rgb(0 0 0 / .10);
+  transform: translateY(-4px);
+}
+.service-card[open] .service-plus { transform: rotate(45deg); }
+.service-details {
+  padding: 0 clamp(1.25rem, 2.7vw, 2rem) clamp(1.25rem, 2.7vw, 2rem);
+  font-size: .95rem;
+  line-height: 1.55;
+  color: var(--secondary);
+}
+.service-details ul { list-style: disc; padding-left: 1.15rem; display: grid; gap: .6rem; }
+.service-details li::marker { color: var(--accent); }
+@supports (interpolate-size: allow-keywords) and selector(::details-content) {
+  .service-card { interpolate-size: allow-keywords; }
+  .service-card::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition: block-size .35s cubic-bezier(.22,1,.36,1), content-visibility .35s allow-discrete;
+  }
+  .service-card[open]::details-content { block-size: auto; }
+}
+@media (hover:hover) and (pointer:fine) {
+  .service-card:not([open]):hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
+  }
+}
+
+/* Four unique, crawlable links. Only their entrance follows vertical scrolling;
+   native horizontal scrolling and real buttons keep control with the visitor. */
+.social-profiles { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
+.social-profiles-heading { padding-block: 1rem; border-top: 1px solid var(--border); }
+.social-profiles-heading h3 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
+.social-controls { display: flex; gap: .5rem; }
+.social-controls[hidden] { display: none; }
+.social-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--primary);
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease;
+}
+.social-controls button[aria-disabled="true"] { opacity: .48; cursor: default; }
+.social-controls button[aria-disabled="false"]:hover { color: var(--accent); border-color: var(--accent); }
+.social-profile-track {
+  display: flex;
+  gap: .75rem;
+  min-width: 0;
+  padding: 6px 6px 12px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--secondary) transparent;
+  overscroll-behavior-inline: contain;
+}
+.social-profile-track > li {
+  min-width: 0;
+  flex: 1 0 max(235px, calc((100% - 2.25rem) / 4));
+  scroll-snap-align: start;
+}
+.social-profile-card {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  min-height: 88px;
+  padding: .85rem;
+  border: 1px solid var(--border);
+  border-radius: .9rem;
+  background: var(--card);
+  color: var(--primary);
+  transition: border-color .2s ease, background-color .2s ease;
+}
+.light .social-profile-card { border-color: #ded9d2; }
+.social-profile-card:hover, .social-profile-card:focus-visible { border-color: var(--accent); }
+.social-profile-icon { flex: none; width: 2.6rem; height: 2.6rem; border-radius: .65rem; }
+.social-profile-icon .action-icon { width: 22px; height: 22px; }
+.profile-mark { font: 700 1.45rem/1 var(--font-body); }
+.social-profile-copy { flex: 1; min-width: 0; display: grid; gap: .2rem; }
+.social-profile-copy strong { font-size: 1rem; font-weight: 600; }
+.social-profile-copy small { color: var(--secondary); font-size: .82rem; overflow-wrap: anywhere; }
+.social-profile-card > .action-icon { flex: none; color: var(--accent); transition: transform .2s ease; }
+.social-profile-card:hover > .action-icon { transform: translate(2px, -2px); }
+@media (min-width: 640px) and (max-width: 1279px) {
+  .service-title { min-height: 2.1em; }
+  .service-description { min-height: 3.1em; }
+}
+@media (max-width: 1023px) {
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 639px) {
+  .service-grid { grid-template-columns: 1fr; }
+  .services-heading .talk-link { padding-left: 0; }
+  .service-card summary { gap: .8rem; }
+  .social-profile-track > li { flex: 0 0 min(78%, 270px); }
+  .social-profiles-heading { align-items: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .service-card, .service-card[open], .service-card:not([open]):hover,
+  .social-profile-card:hover > .action-icon { transform: none; }
+  .service-card::details-content { transition: none !important; }
+}

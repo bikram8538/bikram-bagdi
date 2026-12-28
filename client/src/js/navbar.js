@@ -52,7 +52,7 @@ export function initNavbar() {
       menuBtn.focus();
     }
   });
-  matchMedia("(min-width: 640px)").addEventListener("change", closeMenu);
+  matchMedia("(min-width: 1024px)").addEventListener("change", closeMenu);
   offcanvas.addEventListener("focusout", event => {
     if (event.relatedTarget && !offcanvas.contains(event.relatedTarget) && event.relatedTarget !== menuBtn) closeMenu();
   });
@@ -60,7 +60,14 @@ export function initNavbar() {
 
   // Close menu when mobile link is clicked
   document.querySelectorAll("#offcanvas a").forEach((link) => {
-    link.addEventListener("click", closeMenu);
+    link.addEventListener("click", () => {
+      closeMenu();
+      const target = document.getElementById(link.hash.slice(1));
+      if (target) {
+        target.tabIndex = -1;
+        target.focus({ preventScroll: true });
+      }
+    });
   });
 
   // ==========================
