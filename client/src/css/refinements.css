@@ -1,5 +1,5 @@
 /* New sections follow the existing editorial typography and theme tokens. */
-.services-heading, .social-profiles-heading {
+.services-heading {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
@@ -99,48 +99,23 @@
   }
 }
 
-/* Four unique, crawlable links. Only their entrance follows vertical scrolling;
-   native horizontal scrolling and real buttons keep control with the visitor. */
+/* Four unique, crawlable links in a responsive static grid. */
 .social-profiles { margin-top: clamp(2.5rem, 5vw, 4.5rem); }
 .social-profiles-heading { padding-block: 1rem; border-top: 1px solid var(--border); }
 .social-profiles-heading h3 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); }
-.social-controls { display: flex; gap: .5rem; }
-.social-controls[hidden] { display: none; }
-.social-controls button {
+.social-profile-grid {
   display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  color: var(--primary);
-  cursor: pointer;
-  transition: color .2s ease, border-color .2s ease;
-}
-.social-controls button[aria-disabled="true"] { opacity: .48; cursor: default; }
-.social-controls button[aria-disabled="false"]:hover { color: var(--accent); border-color: var(--accent); }
-.social-profile-track {
-  display: flex;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: .75rem;
   min-width: 0;
-  padding: 6px 6px 12px;
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: 6px;
-  scrollbar-width: thin;
-  scrollbar-color: var(--secondary) transparent;
-  overscroll-behavior-inline: contain;
 }
-.social-profile-track > li {
-  min-width: 0;
-  flex: 1 0 max(235px, calc((100% - 2.25rem) / 4));
-  scroll-snap-align: start;
-}
+.social-profile-grid > li { min-width: 0; }
 .social-profile-card {
   display: flex;
   align-items: center;
   gap: .8rem;
-  min-height: 88px;
+  min-height: 76px;
+  height: 100%;
   padding: .85rem;
   border: 1px solid var(--border);
   border-radius: .9rem;
@@ -162,6 +137,9 @@
   .service-title { min-height: 2.1em; }
   .service-description { min-height: 3.1em; }
 }
+@media (max-width: 1199px) {
+  .social-profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 1023px) {
   .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
@@ -169,8 +147,7 @@
   .service-grid { grid-template-columns: 1fr; }
   .services-heading .talk-link { padding-left: 0; }
   .service-card summary { gap: .8rem; }
-  .social-profile-track > li { flex: 0 0 min(78%, 270px); }
-  .social-profiles-heading { align-items: center; }
+  .social-profile-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .service-card, .service-card[open], .service-card:not([open]):hover,

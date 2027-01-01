@@ -1,5 +1,4 @@
 import { buttonIcon } from "./buttonIcon";
-import { sliderArrow } from "./sliderArrow";
 
 const profiles = [
   { name: "GitHub", handle: "@bikram8538", url: "https://github.com/bikram8538", icon: "github" },
@@ -19,12 +18,8 @@ export function SocialProfiles() {
     <div class="social-profiles" aria-labelledby="social-profiles-title">
       <div class="social-profiles-heading">
         <h3 id="social-profiles-title">Find me <i class="text-accent">elsewhere.</i></h3>
-        <div class="social-controls" hidden>
-          <button type="button" aria-controls="social-profile-track" aria-label="Previous social profiles" aria-disabled="true">${sliderArrow(-1)}</button>
-          <button type="button" aria-controls="social-profile-track" aria-label="Next social profiles" aria-disabled="false">${sliderArrow(1)}</button>
-        </div>
       </div>
-      <ul id="social-profile-track" class="social-profile-track" data-reveal="right" data-lenis-prevent-horizontal aria-label="Social profiles">
+      <ul class="social-profile-grid" aria-label="Social profiles">
         ${profiles.map(profile => `
           <li>
             <a class="social-profile-card" href="${profile.url}" target="_blank" rel="noopener noreferrer">

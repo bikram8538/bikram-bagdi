@@ -1,7 +1,6 @@
 import { initInstagram } from "./js/instagram";
 import "./css/style.css";
 import "./css/refinements.css";
-import { initSocialProfiles } from "./js/socialProfiles";
 import { inject } from '@vercel/analytics';
 import { initLoader } from "./animations/loaderAnimation";
 
@@ -29,6 +28,5 @@ initProjectColors();
 initPersonalProjects();
 initContact();
 initLoader();
-initSocialProfiles();
 initScrollAnimations();
 initInstagram();

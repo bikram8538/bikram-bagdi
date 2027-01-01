@@ -11,13 +11,12 @@ const running = new Map();
 function reveal(target) {
   const image = target.matches(".project-image-col");
   const copy = target.matches(".project-content");
-  const social = target.matches(".social-profile-track");
-  const parts = social ? target.children : copy ? target.querySelectorAll(":scope > :not(.hidden)") : target;
+  const parts = copy ? target.querySelectorAll(":scope > :not(.hidden)") : target;
   const tween = gsap.from(parts, {
-    ...(image ? { y: 28, scale: 0.975 } : social ? { x: 22 } : copy ? { y: 16 } : offsets[target.dataset.reveal] || {}),
+    ...(image ? { y: 28, scale: 0.975 } : copy ? { y: 16 } : offsets[target.dataset.reveal] || {}),
     opacity: image ? 0.72 : 0.4,
     duration: image ? 0.78 : 0.55,
-    stagger: social ? 0.065 : copy ? 0.045 : 0,
+    stagger: copy ? 0.045 : 0,
     ease: "power3.out",
     clearProps: "opacity,transform",
     onComplete: () => running.delete(target),
